@@ -1,0 +1,9 @@
+loaded a dataset from kaggle called "linkdin job posting by rajat raj"
+
+the skills file is category code, not skills
+
+skills_desc in job_posting is mostly empty
+
+the jobs arnt tech only but but includes sales, manufacturing, management etc.
+
+the descriptions are long. average about 3700 characters. many sentences-transformers model onlt read first few hundred tokens. its a limitation to be addressed(BM25 may do well).

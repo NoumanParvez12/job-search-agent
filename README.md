@@ -1,28 +1,34 @@
 # Job-Search Agent
 
-A semantic job search system with a tool-calling agent, built to explore how retrieval, ranking, and LLM agents work together on a changing jobs index.
+A job search system that compares keyword, semantic and hybrid retrieval on a real jobs dataset, with a tool-calling agent on top. Built to explore how retrieval, ranking and LLM agents work together, with every change measured against a saved baseline.
 
-**Status: in progress.** The design below is planned and not yet implemented.
+**Status: in progress.** Data ingestion is done. Retrieval, evaluation and the agent are planned.
 
 ## Problem
 Keyword search misses relevant jobs when the wording differs. This project searches jobs by meaning and lets a user find roles through conversation.
 
 ## Planned architecture
-1. **Data:** a public jobs dataset, cleaned and stored in a database
+1. **Data:** LinkedIn job postings (Kaggle), cleaned and stored in SQLite. See [data/README.md](data/README.md)
 2. **Embeddings:** Sentence Transformers for job descriptions
-3. **Retrieval:** vector search with filters (location, skills)
-4. **Ranking:** a re-ranking step on top of the first retrieval results
-5. **Agent:** LangChain agent with tools (`search_jobs`, `filter_by_skill`, `get_job_details`) and structured outputs
+3. **Retrieval:** three retrievers compared on the same queries: dense (cosine similarity in numpy, checked against Chroma), BM25 keyword search, and hybrid using reciprocal rank fusion
+4. **Ranking:** an LLM explains and ranks the top results, and an optional trained re-ranker (PyTorch) is tested against the hybrid baseline
+5. **Agent:** LangGraph agent with tools, a capped reformulation loop and saved thread state, structured outputs
 6. **API:** FastAPI backend
-7. **Deployment:** Docker, then a cloud deploy
+7. **Deployment:** Docker
 
 ## Evaluation plan
-- A set of 20-30 test queries with the jobs I'd expect for each
-- Measure hit rate with and without the re-ranker
-- Note failure cases, such as queries that return nothing relevant
+- 20-30 test queries across job families, each with a written rule for which jobs count as correct
+- Hit rate and MRR for dense, BM25 and hybrid, saved as a baseline before any other change
+- Hit rate with and without the re-ranker
+- Agreement between an LLM judge and my own labels on about 10 cases
+- Failure cases and known weaknesses in `docs/findings.md`
 
 ## Tech
-Python, FastAPI, LangChain, Sentence Transformers, ChromaDB or pgvector, SQL, Docker
+Python, SQLite, Sentence Transformers, numpy, rank_bm25, LangGraph, FastAPI, Docker. PyTorch for the re-ranker if time allows.
+
+## Inspiration
+Agent structure and baseline habits follow [Observable Job Agent](https://github.com/jamwithai/observable-job-agent) (MIT). Hybrid retrieval with reciprocal rank fusion follows the idea in the JobMatchAI paper (arXiv 2603.14558). Code is written from scratch.
 
 ## Build log
-- [18/112026]: Repo created, architecture planned
+- 18/11/2026: Repo created, architecture planned
+- 27/11/2026: Chose the LinkedIn Job Postings 2023 dataset. Cleaned 15,886 raw rows to 13,965 (missing or short descriptions and duplicates removed) and loaded them into SQLite (`jobs`, `job_categories`). Found that the skills file holds category codes, not real skills, so skills will come from descriptions instead.
