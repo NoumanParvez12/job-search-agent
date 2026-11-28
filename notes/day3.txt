@@ -1,7 +1,11 @@
 
 
 since we are normalizing all vectors, to find cosine similarity we only need to find dot product using a @ b.
-ex : scores = self.emb @ q
+ex : scores = self.emb @ 
+
+the retriver that we made got confused with data  analust and data entry Specialist
+
+it ignored the "remote" constraint.
 
 # Findings and known weaknesses
 
