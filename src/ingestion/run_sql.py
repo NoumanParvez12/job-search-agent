@@ -16,3 +16,4 @@ for i, stmt in enumerate(statements, 1):
     print(f"\n--- Query {i} ---")
     print(stmt)
     print(pd.read_sql_query(stmt, con).to_string(index=False))
+

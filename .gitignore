@@ -13,3 +13,4 @@ wheels/
 data\raw\
 *.db
 data/jobs.db
+data/*.npy

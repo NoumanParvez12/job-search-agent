@@ -1,0 +1,18 @@
+# Findings and known weaknesses
+
+## Embedding truncation
+Descriptions average about 3,600 characters (roughly 800 tokens), but bge-small-en-v1.5 reads at most 512 tokens (max_seq_length 512). The tail of most postings is not embedded. Text embedded: title + ". " + description.
+
+## Scores are bunched
+Cosine scores fall in a narrow band (about 0.73-0.88 across five spot-check queries, even for weak matches). Absolute scores are not comparable across queries, so evaluation and fusion use ranks, not score thresholds.
+
+## Lexical confusion
+"entry level data analyst" returned two "Data Entry Specialist" postings in the top 5. The model matched surface words ("entry", "data") rather than the role.
+
+## Constraints are ignored
+For "remote python developer", dense retrieval returned five Python Developer postings. None of the five mention remote work (checked against the full description). The index contains 183 postings that mention both Python and "remote" (a loose upper bound, since the match also catches phrases like "remote desktop"). The model matches the role and treats "remote" as ordinary text.
+Planned fix: extract constraints (remote, location, experience level) in the agent and apply them as SQL filters, then measure the change on the constraint queries.
+Data limit: `remote_allowed` is about 85% null and `location` is inconsistent ("United States" is the most common value), so filters will only be partial.
+
+## Repeated titles
+The corpus has many postings with identical titles (for example 41 "Staff Accountant"). Correctness in evaluation is defined by a rule, not by specific job_ids.
