@@ -37,3 +37,5 @@ Agent structure and baseline habits follow [Observable Job Agent](https://github
 - 28/11/2026: Embedded 13,965 jobs with bge-small-en-v1.5 (max_seq_length 512, about 30 min on CPU). Wrote numpy cosine top-k retriever. Spot-check: strong on title-style queries; ignored the "remote" constraint and confused "entry level data analyst" with "Data Entry Specialist".
 
 - 29/11/2026: Wrote 28 test queries (6 title, 14 descriptive, 8 constraint) with correctness rules checked against the database before any retriever was scored. Use the real date.
+
+- Test set and how it was written: see [eval/README.md](eval/README.md)
