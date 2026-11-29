@@ -31,5 +31,9 @@ Agent structure and baseline habits follow [Observable Job Agent](https://github
 
 ## Build log
 - 18/11/2026: Repo created, architecture planned
+
 - 27/11/2026: Chose the LinkedIn Job Postings 2023 dataset. Cleaned 15,886 raw rows to 13,965 (missing or short descriptions and duplicates removed) and loaded them into SQLite (`jobs`, `job_categories`). Found that the skills file holds category codes, not real skills, so skills will come from descriptions instead.
+
 - 28/11/2026: Embedded 13,965 jobs with bge-small-en-v1.5 (max_seq_length 512, about 30 min on CPU). Wrote numpy cosine top-k retriever. Spot-check: strong on title-style queries; ignored the "remote" constraint and confused "entry level data analyst" with "Data Entry Specialist".
+
+- 29/11/2026: Wrote 28 test queries (6 title, 14 descriptive, 8 constraint) with correctness rules checked against the database before any retriever was scored. Use the real date.

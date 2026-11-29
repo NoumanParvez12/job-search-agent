@@ -16,3 +16,9 @@ Data limit: `remote_allowed` is about 85% null and `location` is inconsistent ("
 
 ## Repeated titles
 The corpus has many postings with identical titles (for example 41 "Staff Accountant"). Correctness in evaluation is defined by a rule, not by specific job_ids.
+
+## HTML entities left in text
+The cleaning step strips HTML tags but does not decode entities. 13 postings contain "&amp" and 8 contain numeric entities ("&#"), about 0.15% of 13,965. Embeddings and BM25 see the raw entity text. Impact judged negligible and not fixed. If the index is rebuilt, add html.unescape to clean_text in load.py.
+
+## Experience level column is noisy
+formatted_experience_level is null for about 31% of postings and is sometimes wrong: a "Senior Accountant" posting was labeled Entry level. Rules for the entry-level queries (c02, c05) combine the column with title terms and exclude senior titles. Pools are small (c02 has 8 matches), so precision@10 is capped for those queries.

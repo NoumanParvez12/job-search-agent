@@ -1,0 +1,6 @@
+today we are writing test queries
+
+Rules : 
+1. write every rule before you running any retriver
+2. for descriptive queries, define correctness by the role family. should find data engineers without cotaining "data engineer". thats the fair test of semantic search against keywords.
+3. Constraint rules can use database columns the retrievers never see.For "entry level", the rule checks the formatted_experience_level column, so a retriever has to infer it from the text.

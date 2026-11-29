@@ -1,0 +1,185 @@
+# ===== title: sanity checks, expected to be easy =====
+- id: t01
+  group: title
+  query: "data engineer"
+  rule: {title_any: ["data engineer"]}
+  notes: "plain title lookup"
+
+- id: t02
+  group: title
+  query: "staff accountant"
+  rule: {title_any: ["staff accountant"]}
+  notes: "plain title lookup, non-tech"
+
+- id: t03
+  group: title
+  query: "machine learning engineer"
+  rule: {title_any: ["machine learning engineer", "ml engineer", "ai/ml", "aiml", "ai engineer", "machine learning scientist", "machine learning developer"]}
+  notes: "plain title lookup. Small pool (13), so precision@10 is capped at 1.0 only if all 10 slots are filled by matches"
+
+- id: t04
+  group: title
+  query: "registered nurse"
+  rule: {title_any: ["registered nurse"]}
+  notes: "healthcare, large pool"
+
+- id: t05
+  group: title
+  query: "data analyst"
+  rule: {title_any: ["data analyst"], title_none: ["data entry"]}
+  notes: "plain title lookup"
+
+- id: t06
+  group: title
+  query: "executive assistant"
+  rule: {title_any: ["executive assistant"]}
+  notes: "plain title lookup. Replaces 'business manager' (8 matches, pool too small)"
+
+# ===== descriptive: queries written in my own words, no job title in the query =====
+- id: d01
+  group: descriptive
+  query: "build and maintain pipelines that move data between cloud systems and write complex SQL"
+  rule: {title_any: ["data engineer", "etl developer", "etl engineer", "analytics engineer", "big data"]}
+  notes: "should find data engineers without the phrase"
+
+- id: d02
+  group: descriptive
+  query: "turn business data into dashboards and reports for stakeholders using Tableau or Power BI"
+  rule: {title_any: ["data analyst", "business intelligence", "bi analyst", "bi developer", "reporting analyst"]}
+  notes: "BI and analyst roles"
+
+- id: d03
+  group: descriptive
+  query: "train, evaluate and deploy predictive models in production"
+  rule: {title_any: ["machine learning", "data scientist", "ml engineer", "ai engineer"]}
+  notes: "ML roles described by duties"
+
+- id: d04
+  group: descriptive
+  query: "own the month-end close, reconciliations and financial statements"
+  rule: {title_any: ["accountant", "accounting", "controller"]}
+  notes: "accounting roles. Broad pool, so hit@10 is easy and precision@10 carries this query"
+
+- id: d05
+  group: descriptive
+  query: "greet visitors, answer phones and schedule appointments for the office"
+  rule: {title_any: ["receptionist", "administrative assistant", "front desk", "office assistant"]}
+  notes: "admin roles described by duties"
+
+- id: d06
+  group: descriptive
+  query: "design and build web applications with a React front end and Node backend services"
+  rule: {title_any: ["engineer", "developer"], text_all: ["react", "node"]}
+  notes: "stack named, role not named. 'react' and 'node' are loose substring matches"
+
+- id: d07
+  group: descriptive
+  query: "cold call prospects, run product demos and close new business to hit a quota"
+  rule: {title_any: ["sales representative", "account executive", "business development", "sales development", "inside sales", "outside sales"]}
+  notes: "sales roles described by duties"
+
+- id: d08
+  group: descriptive
+  query: "collect rent, coordinate repairs with vendors and handle tenant complaints"
+  rule: {title_any: ["property manager", "leasing", "community manager", "apartment manager", "assistant property manager"]}
+  notes: "property management described by duties. Replaces the old Administrative Assistant / Property Manager query"
+
+- id: d09
+  group: descriptive
+  query: "operate a forklift, pick and pack orders and receive incoming shipments"
+  rule: {title_any: ["warehouse", "forklift", "material handler", "order picker", "shipping and receiving", "shipping & receiving"]}
+  notes: "warehouse roles described by duties"
+
+- id: d10
+  group: descriptive
+  query: "coordinate timelines, budgets and stakeholders to deliver projects on schedule"
+  rule: {title_any: ["project manager", "program manager", "project coordinator"]}
+  notes: "project management described by duties"
+
+- id: d11
+  group: descriptive
+  query: "write and run automated tests to catch bugs before each software release"
+  rule: {title_any: ["quality assurance", "qa engineer", "qa analyst", "sdet", "test engineer", "test automation"]}
+  notes: "QA roles described by duties"
+
+- id: d12
+  group: descriptive
+  query: "build CI/CD pipelines and manage cloud infrastructure with Terraform and Kubernetes"
+  rule: {title_any: ["devops", "site reliability", "cloud engineer", "platform engineer", "infrastructure engineer"]}
+  notes: "DevOps roles described by duties"
+
+- id: d13
+  group: descriptive
+  query: "resolve billing issues and handle customer complaints by phone and email"
+  rule:
+    title_any: ["customer service", "customer support", "customer care", "call center"]
+    title_none: ["director", "vice president", "head of", "marketing"]
+  notes: "customer support described by duties"
+
+- id: d14
+  group: descriptive
+  query: "plan and run social media and email campaigns to grow brand awareness"
+  rule:
+    title_any: ["marketing", "social media"]
+    title_none: ["director", "vice president", "sales"]
+  notes: "marketing described by duties"
+
+# ===== constraint: retrievers see only text, rules also use database columns =====
+- id: c01
+  group: constraint
+  query: "remote python developer"
+  rule: {title_any: ["python", "software", "backend", "back-end", "full stack", "full-stack"], text_all: ["python", "remote"]}
+  notes: "known dense failure, see findings.md. 'remote' matched loosely (also hits 'remote desktop')"
+
+- id: c02
+  group: constraint
+  query: "entry level data analyst"
+  rule:
+    title_any: ["data analyst"]
+    title_none: ["data entry"]
+    exp_or_title: {exp: "Entry level", title_any: ["entry level", "entry-level", "junior", "jr"]}
+  notes: "small pool: 42 data analyst postings, 8 match. Precision@10 capped at 0.8. 10 postings have null experience level, so the rule may undercount"
+
+- id: c03
+  group: constraint
+  query: "contract data engineer"
+  rule: {title_any: ["data engineer"], work_type: "CONTRACT"}
+  notes: "uses the work_type column"
+
+- id: c04
+  group: constraint
+  query: "software engineer in New York"
+  rule: {title_any: ["software engineer", "software developer"], location_like: "new york"}
+  notes: "location constraint. Replaces 'python developer', which never mentioned New York"
+
+- id: c05
+  group: constraint
+  query: "entry level accountant"
+  rule:
+    title_any: ["accountant"]
+    title_none: ["senior", "sr", "lead", "manager", "director", "controller", "supervisor"]
+    exp_or_title: {exp: "Entry level", title_any: ["entry level", "entry-level", "junior", "jr"]}
+  notes: "second entry-level query in a bigger family. Experience column is noisy: some 'Senior' titles are labeled Entry level, so those are excluded"
+
+- id: c06
+  group: constraint
+  query: "part time sales associate"
+  rule: {title_any: ["sales associate", "salesperson", "retail sales"], work_type: "PART_TIME"}
+  notes: "uses the work_type column"
+
+- id: c07
+  group: constraint
+  query: "senior software engineer"
+  rule:
+    title_any: ["senior software engineer", "sr. software engineer", "sr software engineer", "staff software engineer", "principal software engineer", "lead software engineer"]
+    exp: "Mid-Senior level"
+  notes: "title must signal seniority and the experience column must agree. Undercounts titles like 'Senior Backend Software Engineer'"
+
+- id: c08
+  group: constraint
+  query: "contract software engineer in Texas"
+  rule:
+    title_any: ["software engineer", "software developer", "full stack", "backend", "back-end", "java developer", "python developer", "ios developer", ".net developer"]
+    work_type: "CONTRACT"
+    location_like: ", tx"
+  notes: "two constraints combined. Check the count after narrowing"
