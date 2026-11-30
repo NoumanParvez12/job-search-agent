@@ -11,12 +11,17 @@ class DenseRetriever:
     self.model = SentenceTransformer(meta["model"])
     self.con = sqlite3.connect(db)
 
+  def encode(self, query: str):
+      return self.model.encode([query], normalize_embeddings=True)[0]
+
+  def search_vec(self, q, k: int = 10):
+      scores = self.emb @ q                       # cosine similarity (vectors are unit length)
+      top = np.argpartition(-scores, k)[:k]       # k best, unordered
+      top = top[np.argsort(-scores[top])]         # sort those k
+      return [(int(self.ids[i]), float(scores[i])) for i in top]
+
   def search(self, query: str, k: int = 10):
-    q = self.model.encode([query], normalize_embeddings=True)[0]
-    scores = self.emb @ q                       # cosine similarity (vectors are unit length)
-    top = np.argpartition(-scores, k)[:k]       # k best, unordered
-    top = top[np.argsort(-scores[top])]         # sort those k
-    return [(int(self.ids[i]), float(scores[i])) for i in top]
+      return self.search_vec(self.encode(query), k)
 
   def title(self, job_id: int) -> str:
     return self.con.execute("SELECT title FROM jobs WHERE job_id = ?", (job_id,)).fetchone()[0]

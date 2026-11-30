@@ -156,7 +156,7 @@
   group: constraint
   query: "entry level accountant"
   rule:
-    title_any: ["accountant"]
+    title_any: ["accountant", "accounting"]
     title_none: ["senior", "sr", "lead", "manager", "director", "controller", "supervisor"]
     exp_or_title: {exp: "Entry level", title_any: ["entry level", "entry-level", "junior", "jr"]}
   notes: "second entry-level query in a bigger family. Experience column is noisy: some 'Senior' titles are labeled Entry level, so those are excluded"

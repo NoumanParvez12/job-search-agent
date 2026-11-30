@@ -22,3 +22,9 @@ The cleaning step strips HTML tags but does not decode entities. 13 postings con
 
 ## Experience level column is noisy
 formatted_experience_level is null for about 31% of postings and is sometimes wrong: a "Senior Accountant" posting was labeled Entry level. Rules for the entry-level queries (c02, c05) combine the column with title terms and exclude senior titles. Pools are small (c02 has 8 matches), so precision@10 is capped for those queries.
+
+
+
+Rules are title-based and undercount. For d01, three Cloud/Data Architect postings, a BI Lead and a Database Engineer were in the top 10 and counted as wrong, although some may do pipeline work. Reported precision is a lower bound on true relevance. In c05, "Entry Level Accounting Graduate" was rejected by the v1 rule (fixed in v2).
+
+Dense retrieval drops half of a compound query. For d06 (React front end and Node backend) the top 8 were React front-end roles without Node. For c08 (contract + Texas) all ten were software engineers with neither constraint applied. For t05 ("data analyst") three of ten were Data Engineers.

@@ -39,3 +39,5 @@ Agent structure and baseline habits follow [Observable Job Agent](https://github
 - 29/11/2026: Wrote 28 test queries (6 title, 14 descriptive, 8 constraint) with correctness rules checked against the database before any retriever was scored. Use the real date.
 
 - Test set and how it was written: see [eval/README.md](eval/README.md)
+
+- 30/11/2026: Queries v2: c05 now accepts "accounting" as well as "accountant" (it was inconsistent with d04). Only c05 changed. v1 and v2 dense results kept.
