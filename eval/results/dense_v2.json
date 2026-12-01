@@ -1,7 +1,7 @@
 {
   "retriever": "dense",
   "k": 10,
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "queries_sha256_12": "3f343fb32943",
   "n_jobs": 13965,
   "embedding": {
@@ -48,7 +48,7 @@
       "rr": 1.0,
       "precision": 0.9,
       "first_rank": 1,
-      "latency_ms": 170.6,
+      "latency_ms": 122.7,
       "top": [
         {
           "job_id": 3694100515,
@@ -112,7 +112,7 @@
       "rr": 1.0,
       "precision": 1.0,
       "first_rank": 1,
-      "latency_ms": 13.5,
+      "latency_ms": 17.2,
       "top": [
         {
           "job_id": 3693585683,
@@ -176,7 +176,7 @@
       "rr": 1.0,
       "precision": 0.7,
       "first_rank": 1,
-      "latency_ms": 12.2,
+      "latency_ms": 16.6,
       "top": [
         {
           "job_id": 3693067630,
@@ -240,7 +240,7 @@
       "rr": 0.5,
       "precision": 0.9,
       "first_rank": 2,
-      "latency_ms": 26.7,
+      "latency_ms": 17.6,
       "top": [
         {
           "job_id": 3694103682,
@@ -304,7 +304,7 @@
       "rr": 0.5,
       "precision": 0.6,
       "first_rank": 2,
-      "latency_ms": 12.3,
+      "latency_ms": 18.1,
       "top": [
         {
           "job_id": 3693055046,
@@ -368,7 +368,7 @@
       "rr": 1.0,
       "precision": 1.0,
       "first_rank": 1,
-      "latency_ms": 12.6,
+      "latency_ms": 18.0,
       "top": [
         {
           "job_id": 3699403064,
@@ -432,7 +432,7 @@
       "rr": 0.25,
       "precision": 0.3,
       "first_rank": 4,
-      "latency_ms": 18.3,
+      "latency_ms": 22.0,
       "top": [
         {
           "job_id": 3701317315,
@@ -496,7 +496,7 @@
       "rr": 0.5,
       "precision": 0.7,
       "first_rank": 2,
-      "latency_ms": 13.8,
+      "latency_ms": 17.1,
       "top": [
         {
           "job_id": 3693073112,
@@ -560,7 +560,7 @@
       "rr": 1.0,
       "precision": 0.3,
       "first_rank": 1,
-      "latency_ms": 12.9,
+      "latency_ms": 18.5,
       "top": [
         {
           "job_id": 3693067630,
@@ -624,7 +624,7 @@
       "rr": 1.0,
       "precision": 0.9,
       "first_rank": 1,
-      "latency_ms": 12.6,
+      "latency_ms": 19.6,
       "top": [
         {
           "job_id": 3693048156,
@@ -688,7 +688,7 @@
       "rr": 0.5,
       "precision": 0.6,
       "first_rank": 2,
-      "latency_ms": 27.0,
+      "latency_ms": 21.4,
       "top": [
         {
           "job_id": 3693066957,
@@ -752,7 +752,7 @@
       "rr": 0.1111,
       "precision": 0.2,
       "first_rank": 9,
-      "latency_ms": 17.5,
+      "latency_ms": 21.5,
       "top": [
         {
           "job_id": 3701326637,
@@ -816,7 +816,7 @@
       "rr": 1.0,
       "precision": 0.4,
       "first_rank": 1,
-      "latency_ms": 16.3,
+      "latency_ms": 18.0,
       "top": [
         {
           "job_id": 3701152421,
@@ -880,7 +880,7 @@
       "rr": 0.5,
       "precision": 0.5,
       "first_rank": 2,
-      "latency_ms": 16.1,
+      "latency_ms": 18.3,
       "top": [
         {
           "job_id": 3689601907,
@@ -944,7 +944,7 @@
       "rr": 0.3333,
       "precision": 0.7,
       "first_rank": 3,
-      "latency_ms": 14.5,
+      "latency_ms": 15.9,
       "top": [
         {
           "job_id": 3701372820,
@@ -1008,7 +1008,7 @@
       "rr": 1.0,
       "precision": 0.4,
       "first_rank": 1,
-      "latency_ms": 13.2,
+      "latency_ms": 16.0,
       "top": [
         {
           "job_id": 3701319086,
@@ -1072,7 +1072,7 @@
       "rr": 1.0,
       "precision": 0.4,
       "first_rank": 1,
-      "latency_ms": 14.3,
+      "latency_ms": 15.0,
       "top": [
         {
           "job_id": 3701319258,
@@ -1136,7 +1136,7 @@
       "rr": 1.0,
       "precision": 0.6,
       "first_rank": 1,
-      "latency_ms": 15.0,
+      "latency_ms": 22.4,
       "top": [
         {
           "job_id": 3699099797,
@@ -1200,7 +1200,7 @@
       "rr": 0.3333,
       "precision": 0.7,
       "first_rank": 3,
-      "latency_ms": 15.9,
+      "latency_ms": 17.7,
       "top": [
         {
           "job_id": 3697395744,
@@ -1264,7 +1264,7 @@
       "rr": 1.0,
       "precision": 0.9,
       "first_rank": 1,
-      "latency_ms": 17.1,
+      "latency_ms": 16.5,
       "top": [
         {
           "job_id": 3693071569,
@@ -1328,7 +1328,7 @@
       "rr": 0.1429,
       "precision": 0.2,
       "first_rank": 7,
-      "latency_ms": 11.5,
+      "latency_ms": 15.3,
       "top": [
         {
           "job_id": 3694101447,
@@ -1392,7 +1392,7 @@
       "rr": 1.0,
       "precision": 0.2,
       "first_rank": 1,
-      "latency_ms": 18.1,
+      "latency_ms": 14.7,
       "top": [
         {
           "job_id": 3693068307,
@@ -1456,7 +1456,7 @@
       "rr": 0.5,
       "precision": 0.7,
       "first_rank": 2,
-      "latency_ms": 12.6,
+      "latency_ms": 14.0,
       "top": [
         {
           "job_id": 3701198908,
@@ -1520,7 +1520,7 @@
       "rr": 1.0,
       "precision": 0.4,
       "first_rank": 1,
-      "latency_ms": 12.8,
+      "latency_ms": 15.4,
       "top": [
         {
           "job_id": 3694159226,
@@ -1584,7 +1584,7 @@
       "rr": 1.0,
       "precision": 0.3,
       "first_rank": 1,
-      "latency_ms": 11.3,
+      "latency_ms": 14.7,
       "top": [
         {
           "job_id": 3693050122,
@@ -1648,7 +1648,7 @@
       "rr": 1.0,
       "precision": 0.7,
       "first_rank": 1,
-      "latency_ms": 17.5,
+      "latency_ms": 15.2,
       "top": [
         {
           "job_id": 3693044422,
@@ -1712,7 +1712,7 @@
       "rr": 1.0,
       "precision": 0.6,
       "first_rank": 1,
-      "latency_ms": 13.1,
+      "latency_ms": 14.5,
       "top": [
         {
           "job_id": 3693055372,
@@ -1776,7 +1776,7 @@
       "rr": 0.0,
       "precision": 0.0,
       "first_rank": null,
-      "latency_ms": 19.4,
+      "latency_ms": 13.9,
       "top": [
         {
           "job_id": 3693070651,

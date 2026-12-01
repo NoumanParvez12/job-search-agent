@@ -1,0 +1,3 @@
+A 30-line numpy retriever matches Chroma's retrieval quality on this dataset, with no extra dependency.
+At this scale, brute force is fast enough, and latency is dominated by query embedding.
+Chroma's advantages are scale, persistence, and metadata filtering, and none of those are needed yet.

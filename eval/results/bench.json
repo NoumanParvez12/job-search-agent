@@ -1,0 +1,17 @@
+{
+  "n_vectors": 13965,
+  "query_embedding": {
+    "median_ms": 12.208,
+    "p95_ms": 14.149
+  },
+  "numpy_search": {
+    "median_ms": 0.721,
+    "p95_ms": 1.048
+  },
+  "chroma_search": {
+    "median_ms": 0.978,
+    "p95_ms": 1.423
+  },
+  "top10_overlap_mean": 0.996,
+  "top1_agreement": 1.0
+}

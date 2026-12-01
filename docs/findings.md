@@ -28,3 +28,5 @@ formatted_experience_level is null for about 31% of postings and is sometimes wr
 Rules are title-based and undercount. For d01, three Cloud/Data Architect postings, a BI Lead and a Database Engineer were in the top 10 and counted as wrong, although some may do pipeline work. Reported precision is a lower bound on true relevance. In c05, "Entry Level Accounting Graduate" was rejected by the v1 rule (fixed in v2).
 
 Dense retrieval drops half of a compound query. For d06 (React front end and Node backend) the top 8 were React front-end roles without Node. For c08 (contract + Texas) all ten were software engineers with neither constraint applied. For t05 ("data analyst") three of ten were Data Engineers.
+
+add the miss analysis from before (compound queries lose half their constraints in c08 and d06, "data analyst" returned data engineers, rules undercount true relevance) and the c05 rule fix.
