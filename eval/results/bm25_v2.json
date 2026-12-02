@@ -1,0 +1,1834 @@
+{
+  "retriever": "bm25",
+  "k": 10,
+  "date": "2026-12-02",
+  "queries_sha256_12": "3f343fb32943",
+  "n_jobs": 13965,
+  "embedding": {
+    "model": "BAAI/bge-small-en-v1.5",
+    "max_seq_length": 512,
+    "n": 13965,
+    "dim": 384,
+    "text": "title + '. ' + description"
+  },
+  "summary": {
+    "title": {
+      "n": 6,
+      "hit": 1.0,
+      "mrr": 0.694,
+      "precision": 0.533
+    },
+    "descriptive": {
+      "n": 14,
+      "hit": 1.0,
+      "mrr": 0.723,
+      "precision": 0.607
+    },
+    "constraint": {
+      "n": 8,
+      "hit": 1.0,
+      "mrr": 0.762,
+      "precision": 0.237
+    },
+    "overall": {
+      "n": 28,
+      "hit": 1.0,
+      "mrr": 0.728,
+      "precision": 0.486
+    }
+  },
+  "queries": [
+    {
+      "id": "t01",
+      "group": "title",
+      "query": "data engineer",
+      "pool": 53,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 0.5,
+      "first_rank": 1,
+      "latency_ms": 19.0,
+      "top": [
+        {
+          "job_id": 3701300757,
+          "title": "Data Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3701304425,
+          "title": "Software Data Engineer (Scala/Python)",
+          "correct": true
+        },
+        {
+          "job_id": 3701303104,
+          "title": "Senior Java Software Engineer | Remote",
+          "correct": false
+        },
+        {
+          "job_id": 3693056059,
+          "title": "NLP Engineer",
+          "correct": false
+        },
+        {
+          "job_id": 3693046545,
+          "title": "Azure Data Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3693052292,
+          "title": "NLP Engineer with Java",
+          "correct": false
+        },
+        {
+          "job_id": 3694139272,
+          "title": "Data Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3694119504,
+          "title": "Data Ops Support Engineer",
+          "correct": false
+        },
+        {
+          "job_id": 3701321465,
+          "title": "Senior Test Engineer",
+          "correct": false
+        },
+        {
+          "job_id": 3699084827,
+          "title": "Data Engineer with Python AWS, ETL with 10+years exp",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "t02",
+      "group": "title",
+      "query": "staff accountant",
+      "pool": 54,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 0.3333,
+      "precision": 0.7,
+      "first_rank": 3,
+      "latency_ms": 13.8,
+      "top": [
+        {
+          "job_id": 3694102854,
+          "title": "Staff Senior Accountant",
+          "correct": false
+        },
+        {
+          "job_id": 3699087357,
+          "title": "Corporate Accountant",
+          "correct": false
+        },
+        {
+          "job_id": 3693068984,
+          "title": "Staff Accountant",
+          "correct": true
+        },
+        {
+          "job_id": 3693585683,
+          "title": "Staff Accountant",
+          "correct": true
+        },
+        {
+          "job_id": 3701317370,
+          "title": "Senior Accountant",
+          "correct": false
+        },
+        {
+          "job_id": 3693586956,
+          "title": "Staff Accountant",
+          "correct": true
+        },
+        {
+          "job_id": 3701318168,
+          "title": "Staff Accountant",
+          "correct": true
+        },
+        {
+          "job_id": 3701312518,
+          "title": "Senior Staff Accountant - Growth Opportunities!",
+          "correct": true
+        },
+        {
+          "job_id": 3701309565,
+          "title": "Staff Accountant",
+          "correct": true
+        },
+        {
+          "job_id": 3701314485,
+          "title": "Staff Accountant",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "t03",
+      "group": "title",
+      "query": "machine learning engineer",
+      "pool": 13,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 0.4,
+      "first_rank": 1,
+      "latency_ms": 19.3,
+      "top": [
+        {
+          "job_id": 3694159565,
+          "title": "Principal Machine Learning Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3701369719,
+          "title": "Software Engineer, Machine Learning - Reality Labs",
+          "correct": false
+        },
+        {
+          "job_id": 3693067630,
+          "title": "Machine Learning Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3693047703,
+          "title": "Machine Learning Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3693052292,
+          "title": "NLP Engineer with Java",
+          "correct": false
+        },
+        {
+          "job_id": 3697357969,
+          "title": "Machine Learning Infrastructure Software Engineer, Project Tidal (6 months contract)",
+          "correct": false
+        },
+        {
+          "job_id": 3693056059,
+          "title": "NLP Engineer",
+          "correct": false
+        },
+        {
+          "job_id": 3694161427,
+          "title": "Principal MLOps Engineer",
+          "correct": false
+        },
+        {
+          "job_id": 3693051645,
+          "title": "AI/ML Engineer - ATAS - Open Rank",
+          "correct": true
+        },
+        {
+          "job_id": 3699092381,
+          "title": "Engineers - Electro-Optical Imaging and Sensor Systems",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "t04",
+      "group": "title",
+      "query": "registered nurse",
+      "pool": 177,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 0.3333,
+      "precision": 0.7,
+      "first_rank": 3,
+      "latency_ms": 11.7,
+      "top": [
+        {
+          "job_id": 3699416125,
+          "title": "RN - Medical Intermediate - Days/Nights",
+          "correct": false
+        },
+        {
+          "job_id": 3693064895,
+          "title": "Travel Nurse RN - Telemetry - $2,236 per week - 1066113",
+          "correct": false
+        },
+        {
+          "job_id": 3699435020,
+          "title": "REGISTERED NURSE - EMERGENCY ROOM (RN - ER)",
+          "correct": true
+        },
+        {
+          "job_id": 3699415124,
+          "title": "RN, Stepdown/Critical Care",
+          "correct": false
+        },
+        {
+          "job_id": 3699431359,
+          "title": "REGISTERED NURSE - EMERGENCY ROOM (RN - ER)",
+          "correct": true
+        },
+        {
+          "job_id": 3693586619,
+          "title": "Manager of Progressive Care \u2013 Registered Nurse",
+          "correct": true
+        },
+        {
+          "job_id": 3693587289,
+          "title": "Registered Nurse, Cardiac Intensive Care Unit",
+          "correct": true
+        },
+        {
+          "job_id": 3693582705,
+          "title": "Registered Nurse, Medical / Surgical",
+          "correct": true
+        },
+        {
+          "job_id": 3693581685,
+          "title": "Registered Nurse, Medical / Surgical",
+          "correct": true
+        },
+        {
+          "job_id": 3693580793,
+          "title": "Registered Nurse, Burn Intensive Care Unit",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "t05",
+      "group": "title",
+      "query": "data analyst",
+      "pool": 42,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 0.2,
+      "first_rank": 1,
+      "latency_ms": 13.5,
+      "top": [
+        {
+          "job_id": 3693055421,
+          "title": "Data architect/Data analyst",
+          "correct": true
+        },
+        {
+          "job_id": 3693069115,
+          "title": "Sr Database Design Analyst",
+          "correct": false
+        },
+        {
+          "job_id": 3693046801,
+          "title": "Trade Compliance Analyst",
+          "correct": false
+        },
+        {
+          "job_id": 3693055256,
+          "title": "Analyst or Senior Analyst, Healthcare Consulting",
+          "correct": false
+        },
+        {
+          "job_id": 3693050565,
+          "title": "Business Analyst/ Tableau Developer",
+          "correct": false
+        },
+        {
+          "job_id": 3693069638,
+          "title": "Google Analytics Analyst",
+          "correct": false
+        },
+        {
+          "job_id": 3693050208,
+          "title": "Telecom Business Analyst (Telecom Domain with Root Cause Experience )",
+          "correct": false
+        },
+        {
+          "job_id": 3693051262,
+          "title": "Trade Compliance Analyst",
+          "correct": false
+        },
+        {
+          "job_id": 3693058263,
+          "title": "Senior Data Analyst, Forecasting",
+          "correct": true
+        },
+        {
+          "job_id": 3693051492,
+          "title": "Business Analyst",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "t06",
+      "group": "title",
+      "query": "executive assistant",
+      "pool": 54,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 0.5,
+      "precision": 0.7,
+      "first_rank": 2,
+      "latency_ms": 15.9,
+      "top": [
+        {
+          "job_id": 3693058225,
+          "title": "Executive Administrative Assistant/Office Coordinator",
+          "correct": false
+        },
+        {
+          "job_id": 3697382824,
+          "title": "Executive Assistant to CEO",
+          "correct": true
+        },
+        {
+          "job_id": 3693596735,
+          "title": "Executive Assistant",
+          "correct": true
+        },
+        {
+          "job_id": 3699059579,
+          "title": "Executive Assistant",
+          "correct": true
+        },
+        {
+          "job_id": 3693047226,
+          "title": "Executive Assistant",
+          "correct": true
+        },
+        {
+          "job_id": 3694106205,
+          "title": "Executive/Personal Assistant",
+          "correct": false
+        },
+        {
+          "job_id": 3693042937,
+          "title": "Executive Assistant",
+          "correct": true
+        },
+        {
+          "job_id": 3701301820,
+          "title": "Executive Assistant to Chief Executive Officer",
+          "correct": true
+        },
+        {
+          "job_id": 3694103432,
+          "title": "Executive Administrative Assistant-Education",
+          "correct": false
+        },
+        {
+          "job_id": 3699407709,
+          "title": "Executive Assistant - Legal",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "d01",
+      "group": "descriptive",
+      "query": "build and maintain pipelines that move data between cloud systems and write complex SQL",
+      "pool": 65,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 0.5,
+      "precision": 0.5,
+      "first_rank": 2,
+      "latency_ms": 72.2,
+      "top": [
+        {
+          "job_id": 3697357969,
+          "title": "Machine Learning Infrastructure Software Engineer, Project Tidal (6 months contract)",
+          "correct": false
+        },
+        {
+          "job_id": 3693070192,
+          "title": "Principal Data Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3701315471,
+          "title": "MS Azure Application Developer",
+          "correct": false
+        },
+        {
+          "job_id": 3693589294,
+          "title": "Senior Data Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3701324765,
+          "title": "Senior Data Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3693053263,
+          "title": "Data Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3701315556,
+          "title": "Data Engineer (W2 ONLY)",
+          "correct": true
+        },
+        {
+          "job_id": 3693067744,
+          "title": "Software Engineer",
+          "correct": false
+        },
+        {
+          "job_id": 3693067630,
+          "title": "Machine Learning Engineer",
+          "correct": false
+        },
+        {
+          "job_id": 3699061493,
+          "title": "Data Tech Lead",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "d02",
+      "group": "descriptive",
+      "query": "turn business data into dashboards and reports for stakeholders using Tableau or Power BI",
+      "pool": 83,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 0.5,
+      "precision": 0.7,
+      "first_rank": 2,
+      "latency_ms": 74.3,
+      "top": [
+        {
+          "job_id": 3693073112,
+          "title": "Sr. Tableau Developer",
+          "correct": false
+        },
+        {
+          "job_id": 3694122335,
+          "title": "Business Intelligence Developer",
+          "correct": true
+        },
+        {
+          "job_id": 3699055896,
+          "title": "Tableau Architect",
+          "correct": false
+        },
+        {
+          "job_id": 3693052302,
+          "title": "Power BI Developer",
+          "correct": true
+        },
+        {
+          "job_id": 3693051072,
+          "title": "Power BI Data Analyst \u2013 (Remote)",
+          "correct": true
+        },
+        {
+          "job_id": 3701301247,
+          "title": "Sr. Power BI Developer (PowerApps)",
+          "correct": true
+        },
+        {
+          "job_id": 3701303043,
+          "title": "BI SQL Developer",
+          "correct": false
+        },
+        {
+          "job_id": 3699055961,
+          "title": "Senior Financial Business Intelligence Analyst",
+          "correct": true
+        },
+        {
+          "job_id": 3699088291,
+          "title": "BI Developer - Remote",
+          "correct": true
+        },
+        {
+          "job_id": 3701305967,
+          "title": "Business Intelligence Analyst",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "d03",
+      "group": "descriptive",
+      "query": "train, evaluate and deploy predictive models in production",
+      "pool": 50,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 0.5,
+      "first_rank": 1,
+      "latency_ms": 39.7,
+      "top": [
+        {
+          "job_id": 3693047544,
+          "title": "Data Scientists / AIML Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3693597898,
+          "title": "Sr Manager, Delivery Strategy and Operations - Delivery Driver Efficiency",
+          "correct": false
+        },
+        {
+          "job_id": 3694153334,
+          "title": "Corporate Accountant",
+          "correct": false
+        },
+        {
+          "job_id": 3697341474,
+          "title": "Data Scientist",
+          "correct": true
+        },
+        {
+          "job_id": 3693067630,
+          "title": "Machine Learning Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3693583847,
+          "title": "Data Scientist",
+          "correct": true
+        },
+        {
+          "job_id": 3697395900,
+          "title": "Software Engineering Intern",
+          "correct": false
+        },
+        {
+          "job_id": 3701308256,
+          "title": "Injection Molding Supervisor - 2nd Shift",
+          "correct": false
+        },
+        {
+          "job_id": 3693051645,
+          "title": "AI/ML Engineer - ATAS - Open Rank",
+          "correct": true
+        },
+        {
+          "job_id": 3693598802,
+          "title": "Treasury ALM Analyst",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "d04",
+      "group": "descriptive",
+      "query": "own the month-end close, reconciliations and financial statements",
+      "pool": 405,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 0.8,
+      "first_rank": 1,
+      "latency_ms": 43.4,
+      "top": [
+        {
+          "job_id": 3701317370,
+          "title": "Senior Accountant",
+          "correct": true
+        },
+        {
+          "job_id": 3693588243,
+          "title": "Accounting Manager",
+          "correct": true
+        },
+        {
+          "job_id": 3693075229,
+          "title": "Senior Accountant",
+          "correct": true
+        },
+        {
+          "job_id": 3693050864,
+          "title": "Part Time Bookkeeper",
+          "correct": false
+        },
+        {
+          "job_id": 3701318168,
+          "title": "Staff Accountant",
+          "correct": true
+        },
+        {
+          "job_id": 3701322692,
+          "title": "Accounting Manager/Assistant Controller",
+          "correct": true
+        },
+        {
+          "job_id": 3696373506,
+          "title": "Staff Accountant",
+          "correct": true
+        },
+        {
+          "job_id": 3701313654,
+          "title": "Senior Revenue Accountant",
+          "correct": true
+        },
+        {
+          "job_id": 3699052941,
+          "title": "Accountant",
+          "correct": true
+        },
+        {
+          "job_id": 3699056795,
+          "title": "Finance Manager",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "d05",
+      "group": "descriptive",
+      "query": "greet visitors, answer phones and schedule appointments for the office",
+      "pool": 134,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 0.7,
+      "first_rank": 1,
+      "latency_ms": 44.9,
+      "top": [
+        {
+          "job_id": 3701311186,
+          "title": "Front Desk Receptionist",
+          "correct": true
+        },
+        {
+          "job_id": 3701319294,
+          "title": "Dental Receptionist @ Advanced Dental Care of Lakewood Ranch",
+          "correct": true
+        },
+        {
+          "job_id": 3699080630,
+          "title": "Patient Services Associate - Groton, CT (On-site) Full Time - Bilingual Required (English & Spanish) - $20.00/hr",
+          "correct": false
+        },
+        {
+          "job_id": 3701365934,
+          "title": "Veterinary Client Service Representative/Receptionist - Metz Petz Shawnee",
+          "correct": true
+        },
+        {
+          "job_id": 3701357371,
+          "title": "Float Medical Receptionist",
+          "correct": true
+        },
+        {
+          "job_id": 3699083480,
+          "title": "LifeSpa Coordinator",
+          "correct": false
+        },
+        {
+          "job_id": 3693069836,
+          "title": "Receptionist/Office Specialist",
+          "correct": true
+        },
+        {
+          "job_id": 3693068124,
+          "title": "SMG - MEDICAL RECEPTIONIST",
+          "correct": true
+        },
+        {
+          "job_id": 3697355087,
+          "title": "Regional Service Representative-3",
+          "correct": false
+        },
+        {
+          "job_id": 3693583943,
+          "title": "Law Firm Receptionist/Administrative Assistant",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "d06",
+      "group": "descriptive",
+      "query": "design and build web applications with a React front end and Node backend services",
+      "pool": 47,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 0.8,
+      "first_rank": 1,
+      "latency_ms": 73.8,
+      "top": [
+        {
+          "job_id": 3701322395,
+          "title": "Full Stack Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3693069022,
+          "title": "Software Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3634090513,
+          "title": "Software Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3693595738,
+          "title": "Senior React Developer",
+          "correct": true
+        },
+        {
+          "job_id": 3693586589,
+          "title": "Frontend Web Developer (Machine Learning)",
+          "correct": false
+        },
+        {
+          "job_id": 3693598559,
+          "title": "Senior Frontend Developer",
+          "correct": true
+        },
+        {
+          "job_id": 3701308126,
+          "title": "Web Application Developer Intern (Unpaid)",
+          "correct": true
+        },
+        {
+          "job_id": 3693046275,
+          "title": "Senior Full Stack Developer- Founding Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3701317947,
+          "title": "UI Lead (JavaScript)",
+          "correct": false
+        },
+        {
+          "job_id": 3693047232,
+          "title": "Big Data Developer",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "d07",
+      "group": "descriptive",
+      "query": "cold call prospects, run product demos and close new business to hit a quota",
+      "pool": 370,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 0.9,
+      "first_rank": 1,
+      "latency_ms": 110.9,
+      "top": [
+        {
+          "job_id": 3701369503,
+          "title": "Founding Account Executive",
+          "correct": true
+        },
+        {
+          "job_id": 3693048570,
+          "title": "Inside Sales Representative",
+          "correct": true
+        },
+        {
+          "job_id": 3701304502,
+          "title": "Outside Sales Representative",
+          "correct": true
+        },
+        {
+          "job_id": 3701301313,
+          "title": "Outside Sales Representative",
+          "correct": true
+        },
+        {
+          "job_id": 3697383891,
+          "title": "Enterprise Account Executive-Radiology",
+          "correct": true
+        },
+        {
+          "job_id": 3693068604,
+          "title": "Sales Development Representative",
+          "correct": true
+        },
+        {
+          "job_id": 3701308182,
+          "title": "Business Development Manager",
+          "correct": true
+        },
+        {
+          "job_id": 3701308804,
+          "title": "Telehub Product Specialist",
+          "correct": false
+        },
+        {
+          "job_id": 3693069024,
+          "title": "Strategic Account Executive",
+          "correct": true
+        },
+        {
+          "job_id": 3693041929,
+          "title": "Business Development Executive",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "d08",
+      "group": "descriptive",
+      "query": "collect rent, coordinate repairs with vendors and handle tenant complaints",
+      "pool": 64,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 0.25,
+      "precision": 0.4,
+      "first_rank": 4,
+      "latency_ms": 70.7,
+      "top": [
+        {
+          "job_id": 3689601907,
+          "title": "Tenant Coordinator",
+          "correct": false
+        },
+        {
+          "job_id": 3684441939,
+          "title": "Property Accountant",
+          "correct": false
+        },
+        {
+          "job_id": 3693045265,
+          "title": "Office Assistant",
+          "correct": false
+        },
+        {
+          "job_id": 3701302092,
+          "title": "Assistant Property Manager (CA)",
+          "correct": true
+        },
+        {
+          "job_id": 3701302791,
+          "title": "Director of Property Management",
+          "correct": false
+        },
+        {
+          "job_id": 3694107103,
+          "title": "Assistant Property Manager",
+          "correct": true
+        },
+        {
+          "job_id": 3693047625,
+          "title": "Commercial Property Manager",
+          "correct": true
+        },
+        {
+          "job_id": 3693072591,
+          "title": "Assistant Real Estate Manager",
+          "correct": false
+        },
+        {
+          "job_id": 3693045496,
+          "title": "Assistant Property Manager",
+          "correct": true
+        },
+        {
+          "job_id": 3694118444,
+          "title": "Mechanic - B",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "d09",
+      "group": "descriptive",
+      "query": "operate a forklift, pick and pack orders and receive incoming shipments",
+      "pool": 181,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 0.2,
+      "precision": 0.5,
+      "first_rank": 5,
+      "latency_ms": 51.2,
+      "top": [
+        {
+          "job_id": 3694107787,
+          "title": "Debricking Tray Distribution Specialist I",
+          "correct": false
+        },
+        {
+          "job_id": 3701372820,
+          "title": "Pick Line Replenisher",
+          "correct": false
+        },
+        {
+          "job_id": 3693068479,
+          "title": "Fulfillment Worker",
+          "correct": false
+        },
+        {
+          "job_id": 3697379705,
+          "title": "Technician I, Logistics Shipping Operator",
+          "correct": false
+        },
+        {
+          "job_id": 3694157734,
+          "title": "Warehouse Associate, Night Shift",
+          "correct": true
+        },
+        {
+          "job_id": 3693581866,
+          "title": "Warehouse Associate I",
+          "correct": true
+        },
+        {
+          "job_id": 3697377853,
+          "title": "Warehouse Associate - Dealer's Choice",
+          "correct": true
+        },
+        {
+          "job_id": 3693052116,
+          "title": "Pack Bench-2",
+          "correct": false
+        },
+        {
+          "job_id": 3693053310,
+          "title": "Warehouse Order Selector",
+          "correct": true
+        },
+        {
+          "job_id": 3697354360,
+          "title": "Warehouse Shipper",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "d10",
+      "group": "descriptive",
+      "query": "coordinate timelines, budgets and stakeholders to deliver projects on schedule",
+      "pool": 412,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 0.8,
+      "first_rank": 1,
+      "latency_ms": 59.6,
+      "top": [
+        {
+          "job_id": 3693048438,
+          "title": "IT Program Manager",
+          "correct": true
+        },
+        {
+          "job_id": 3694100340,
+          "title": "Public Art Manager",
+          "correct": false
+        },
+        {
+          "job_id": 3693060965,
+          "title": "SAP Project Manager",
+          "correct": true
+        },
+        {
+          "job_id": 3693070049,
+          "title": "Technical Project Manager - Data Integration",
+          "correct": true
+        },
+        {
+          "job_id": 3693072362,
+          "title": "Senior Project Manager",
+          "correct": true
+        },
+        {
+          "job_id": 3693055076,
+          "title": "Program Manager",
+          "correct": true
+        },
+        {
+          "job_id": 3693589125,
+          "title": "Construction Project Manager",
+          "correct": true
+        },
+        {
+          "job_id": 3701189173,
+          "title": "Assistant Project Manager",
+          "correct": true
+        },
+        {
+          "job_id": 3701306840,
+          "title": "Events Specialist",
+          "correct": false
+        },
+        {
+          "job_id": 3693068617,
+          "title": "Project Manager",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "d11",
+      "group": "descriptive",
+      "query": "write and run automated tests to catch bugs before each software release",
+      "pool": 84,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 0.1667,
+      "precision": 0.2,
+      "first_rank": 6,
+      "latency_ms": 66.8,
+      "top": [
+        {
+          "job_id": 3697338865,
+          "title": "Software Engineer in Test",
+          "correct": false
+        },
+        {
+          "job_id": 3693048643,
+          "title": "Software Consultant",
+          "correct": false
+        },
+        {
+          "job_id": 3693049010,
+          "title": "Android Developer",
+          "correct": false
+        },
+        {
+          "job_id": 3693599980,
+          "title": "Web Developer",
+          "correct": false
+        },
+        {
+          "job_id": 3701369503,
+          "title": "Founding Account Executive",
+          "correct": false
+        },
+        {
+          "job_id": 3693066495,
+          "title": "Staff Embedded Software QA Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3697354195,
+          "title": "Control Build Coordinator",
+          "correct": false
+        },
+        {
+          "job_id": 3693049416,
+          "title": "Anaplan Manager",
+          "correct": false
+        },
+        {
+          "job_id": 3701319258,
+          "title": "SDET",
+          "correct": true
+        },
+        {
+          "job_id": 3693045903,
+          "title": "Remote: IBP Application Owner (Anaplan Application Support Manager)",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "d12",
+      "group": "descriptive",
+      "query": "build CI/CD pipelines and manage cloud infrastructure with Terraform and Kubernetes",
+      "pool": 69,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 0.6,
+      "first_rank": 1,
+      "latency_ms": 62.9,
+      "top": [
+        {
+          "job_id": 3693045375,
+          "title": "Cloud Infrastructure Engineer - Azure/Terraform",
+          "correct": true
+        },
+        {
+          "job_id": 3699099797,
+          "title": "Senior Specialist - Cloud Engineering",
+          "correct": true
+        },
+        {
+          "job_id": 3693054005,
+          "title": "Azure Architect",
+          "correct": false
+        },
+        {
+          "job_id": 3693050092,
+          "title": "Cloud Infrastructure Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3693046839,
+          "title": "Lead DevOps Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3693048554,
+          "title": "OpenShift Engineer",
+          "correct": false
+        },
+        {
+          "job_id": 3701302059,
+          "title": "AWS Cloud Automation Engineer",
+          "correct": false
+        },
+        {
+          "job_id": 3701329190,
+          "title": "Sr. Python Engineer / Tech Lead",
+          "correct": false
+        },
+        {
+          "job_id": 3694113523,
+          "title": "DevOps Specialist",
+          "correct": true
+        },
+        {
+          "job_id": 3694148489,
+          "title": "Python or Groovy developer with strong Devops experience",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "d13",
+      "group": "descriptive",
+      "query": "resolve billing issues and handle customer complaints by phone and email",
+      "pool": 159,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 0.5,
+      "precision": 0.3,
+      "first_rank": 2,
+      "latency_ms": 51.7,
+      "top": [
+        {
+          "job_id": 3693068437,
+          "title": "Dues Representative",
+          "correct": false
+        },
+        {
+          "job_id": 3644195109,
+          "title": "Call Center Representative",
+          "correct": true
+        },
+        {
+          "job_id": 3699079859,
+          "title": "AR Collection Specialist",
+          "correct": false
+        },
+        {
+          "job_id": 3693058251,
+          "title": "Member Service Specialist",
+          "correct": false
+        },
+        {
+          "job_id": 3693058261,
+          "title": "Member Service Specialist (Jacksonville)",
+          "correct": false
+        },
+        {
+          "job_id": 3699084500,
+          "title": "Ent Client Service Rep",
+          "correct": false
+        },
+        {
+          "job_id": 3693062999,
+          "title": "Complaints & Grievances Specialist II, DentaQuest (remote)",
+          "correct": false
+        },
+        {
+          "job_id": 3693045275,
+          "title": "Account Coordinator Specialist - (Hybrid)!",
+          "correct": false
+        },
+        {
+          "job_id": 3693585716,
+          "title": "Senior Customer Service Representative",
+          "correct": true
+        },
+        {
+          "job_id": 3693051141,
+          "title": "Customer Service Representative",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "d14",
+      "group": "descriptive",
+      "query": "plan and run social media and email campaigns to grow brand awareness",
+      "pool": 221,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 0.8,
+      "first_rank": 1,
+      "latency_ms": 59.4,
+      "top": [
+        {
+          "job_id": 3693587585,
+          "title": "Social Media and Email Marketing Manager",
+          "correct": true
+        },
+        {
+          "job_id": 3693048274,
+          "title": "Marketing Manager",
+          "correct": true
+        },
+        {
+          "job_id": 3693073590,
+          "title": "Director of Communications",
+          "correct": false
+        },
+        {
+          "job_id": 3694138434,
+          "title": "Social Media Marketing Specialist",
+          "correct": true
+        },
+        {
+          "job_id": 3699082110,
+          "title": "Digital Marketing Specialist",
+          "correct": true
+        },
+        {
+          "job_id": 3693582837,
+          "title": "Social Media Manager",
+          "correct": true
+        },
+        {
+          "job_id": 3693050241,
+          "title": "Senior Social Media Manager",
+          "correct": true
+        },
+        {
+          "job_id": 3694112936,
+          "title": "Marketing Communications Manager",
+          "correct": true
+        },
+        {
+          "job_id": 2148434137,
+          "title": "Customer Success & Services Marketing Manager",
+          "correct": true
+        },
+        {
+          "job_id": 3313349770,
+          "title": "Assistant Marketing Director",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "c01",
+      "group": "constraint",
+      "query": "remote python developer",
+      "pool": 32,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 0.1,
+      "first_rank": 1,
+      "latency_ms": 19.2,
+      "top": [
+        {
+          "job_id": 3694148489,
+          "title": "Python or Groovy developer with strong Devops experience",
+          "correct": true
+        },
+        {
+          "job_id": 3694112581,
+          "title": "Cyber Support Developer - 4 Days Remote",
+          "correct": false
+        },
+        {
+          "job_id": 3693047463,
+          "title": "IAM Developer",
+          "correct": false
+        },
+        {
+          "job_id": 3693595738,
+          "title": "Senior React Developer",
+          "correct": false
+        },
+        {
+          "job_id": 3699057509,
+          "title": "Node.js Developer",
+          "correct": false
+        },
+        {
+          "job_id": 3693056233,
+          "title": "Big Data Developer- W2 Contract Only",
+          "correct": false
+        },
+        {
+          "job_id": 3699084912,
+          "title": "Python Developer",
+          "correct": false
+        },
+        {
+          "job_id": 3693067760,
+          "title": "Python Developer",
+          "correct": false
+        },
+        {
+          "job_id": 3701195768,
+          "title": "BI Developer",
+          "correct": false
+        },
+        {
+          "job_id": 3693057212,
+          "title": "Python Developer",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "c02",
+      "group": "constraint",
+      "query": "entry level data analyst",
+      "pool": 8,
+      "max_precision": 0.8,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 0.1,
+      "first_rank": 1,
+      "latency_ms": 31.5,
+      "top": [
+        {
+          "job_id": 3693068307,
+          "title": "Entry Level Data Analyst",
+          "correct": true
+        },
+        {
+          "job_id": 3699063216,
+          "title": "Data Privacy analyst (NOT ATTORNEY) with 1-3 years of experience ONLY not a BI/technical role please no data architects/developers",
+          "correct": false
+        },
+        {
+          "job_id": 3694102891,
+          "title": "Data Analyst",
+          "correct": false
+        },
+        {
+          "job_id": 3693073138,
+          "title": "HR System Analyst",
+          "correct": false
+        },
+        {
+          "job_id": 3693055170,
+          "title": "Business Operations Analyst",
+          "correct": false
+        },
+        {
+          "job_id": 3693050127,
+          "title": "HR Shared Services / HR Analyst / Human Resources Analyst ( Once a week Onsite required)",
+          "correct": false
+        },
+        {
+          "job_id": 3693069614,
+          "title": "HR Shared Services / HR Analyst / Human Resources Analyst ( Once a week Onsite required)",
+          "correct": false
+        },
+        {
+          "job_id": 3693048947,
+          "title": "Project Control Coordinator",
+          "correct": false
+        },
+        {
+          "job_id": 3694101261,
+          "title": "Junior Analyst",
+          "correct": false
+        },
+        {
+          "job_id": 3693588087,
+          "title": "Trading Analyst",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "c03",
+      "group": "constraint",
+      "query": "contract data engineer",
+      "pool": 21,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 0.5,
+      "first_rank": 1,
+      "latency_ms": 20.6,
+      "top": [
+        {
+          "job_id": 3701300757,
+          "title": "Data Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3693049654,
+          "title": "Data Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3693062969,
+          "title": "Sr Data Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3701309803,
+          "title": "Data Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3693069022,
+          "title": "Software Engineer",
+          "correct": false
+        },
+        {
+          "job_id": 3693046545,
+          "title": "Azure Data Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3701306991,
+          "title": "Long Term Contract Opportunity - Front End Web Engineer (Angular)",
+          "correct": false
+        },
+        {
+          "job_id": 3693068959,
+          "title": "Microsoft 365 Engineer__Contract - Mountain view, CA (ONSITE)",
+          "correct": false
+        },
+        {
+          "job_id": 3694118045,
+          "title": "Sr Business System Analyst - West Coast",
+          "correct": false
+        },
+        {
+          "job_id": 3693045914,
+          "title": "DataStage Engineer",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "c04",
+      "group": "constraint",
+      "query": "software engineer in New York",
+      "pool": 12,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 0.3,
+      "first_rank": 1,
+      "latency_ms": 27.8,
+      "top": [
+        {
+          "job_id": 3701198791,
+          "title": "FPGA Software Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3693599929,
+          "title": "Software Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3699417731,
+          "title": "Software/Data Engineer, NA Integrated Analytics (2024 New Grad - New York)",
+          "correct": false
+        },
+        {
+          "job_id": 3694159226,
+          "title": "Lead Software Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3693067875,
+          "title": "System Development Engineer II, Intelligent Cloud Hosting (ICON)",
+          "correct": false
+        },
+        {
+          "job_id": 3693042878,
+          "title": "Product Engineer",
+          "correct": false
+        },
+        {
+          "job_id": 3697381540,
+          "title": "Staff Software Engineer, Edge Proxy",
+          "correct": false
+        },
+        {
+          "job_id": 3697386607,
+          "title": "Staff Software Engineer, Google Cloud Unified Fulfillment Optimization",
+          "correct": false
+        },
+        {
+          "job_id": 3694100229,
+          "title": "Sr. Security Engineer , Robotics Security",
+          "correct": false
+        },
+        {
+          "job_id": 3693051737,
+          "title": "Network Engineer",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "c05",
+      "group": "constraint",
+      "query": "entry level accountant",
+      "pool": 46,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 0.5,
+      "precision": 0.3,
+      "first_rank": 2,
+      "latency_ms": 20.9,
+      "top": [
+        {
+          "job_id": 3693068984,
+          "title": "Staff Accountant",
+          "correct": false
+        },
+        {
+          "job_id": 3693050122,
+          "title": "Entry Level Accounting Graduate",
+          "correct": true
+        },
+        {
+          "job_id": 3693072138,
+          "title": "Senior Accountant",
+          "correct": false
+        },
+        {
+          "job_id": 3699081501,
+          "title": "Part Time Bookkeeper/Accountant",
+          "correct": true
+        },
+        {
+          "job_id": 3693582835,
+          "title": "Senior Property Accountant",
+          "correct": false
+        },
+        {
+          "job_id": 3693054367,
+          "title": "Staff Accountant",
+          "correct": true
+        },
+        {
+          "job_id": 3696373506,
+          "title": "Staff Accountant",
+          "correct": false
+        },
+        {
+          "job_id": 3701319778,
+          "title": "Cost Accountant",
+          "correct": false
+        },
+        {
+          "job_id": 3701359721,
+          "title": "Controller",
+          "correct": false
+        },
+        {
+          "job_id": 3693051168,
+          "title": "Senior Accountant",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "group": "constraint",
+      "query": "part time sales associate",
+      "pool": 51,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 0.2,
+      "first_rank": 1,
+      "latency_ms": 30.4,
+      "top": [
+        {
+          "job_id": 3697394156,
+          "title": "Sales Associate (RIS)#20872 ( Spanaway, WA)",
+          "correct": true
+        },
+        {
+          "job_id": 3697396188,
+          "title": "Restaurant Associate (PDI) -42143- Rancho Cordova CA",
+          "correct": false
+        },
+        {
+          "job_id": 3701370745,
+          "title": "Sales Associate - Roosevelt Field, Part Time",
+          "correct": true
+        },
+        {
+          "job_id": 3701308755,
+          "title": "Charter Sales Manager",
+          "correct": false
+        },
+        {
+          "job_id": 3697385663,
+          "title": "Retail Stocking Team Lead",
+          "correct": false
+        },
+        {
+          "job_id": 3697385537,
+          "title": "Retail Stocking Team Lead",
+          "correct": false
+        },
+        {
+          "job_id": 3693061962,
+          "title": "Full-Time Area/Department Supervisor - North Andover, MA",
+          "correct": false
+        },
+        {
+          "job_id": 3694120381,
+          "title": "Full-Time Beauty Lead Advisor - Sephora Sales",
+          "correct": false
+        },
+        {
+          "job_id": 2885838641,
+          "title": "Wellness Associate",
+          "correct": false
+        },
+        {
+          "job_id": 3693065776,
+          "title": "Full-Time Customer Service Supervisor",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "c07",
+      "group": "constraint",
+      "query": "senior software engineer",
+      "pool": 36,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 0.5,
+      "precision": 0.3,
+      "first_rank": 2,
+      "latency_ms": 21.0,
+      "top": [
+        {
+          "job_id": 3701303104,
+          "title": "Senior Java Software Engineer | Remote",
+          "correct": false
+        },
+        {
+          "job_id": 3694105118,
+          "title": "Senior Software Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3693075284,
+          "title": "Senior Embedded Software Engineer",
+          "correct": false
+        },
+        {
+          "job_id": 3693075267,
+          "title": "Senior Firmware Engineer /Senior Software Engineer",
+          "correct": false
+        },
+        {
+          "job_id": 3693046283,
+          "title": "W2-Senior Salesforce Software Engineer, Salesforce declarative and Programmatic Customization",
+          "correct": false
+        },
+        {
+          "job_id": 3693050076,
+          "title": "Senior WPF Engineer",
+          "correct": false
+        },
+        {
+          "job_id": 3693055372,
+          "title": "Sr. Software Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3701367968,
+          "title": "Quantitative Prop Trading Firm | Senior Software Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3693048705,
+          "title": "SOFTWARE ENGINEER- JPOS",
+          "correct": false
+        },
+        {
+          "job_id": 3701315110,
+          "title": "Senior Java Software Engineer",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "c08",
+      "group": "constraint",
+      "query": "contract software engineer in Texas",
+      "pool": 14,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 0.1,
+      "precision": 0.1,
+      "first_rank": 10,
+      "latency_ms": 26.9,
+      "top": [
+        {
+          "job_id": 3693050076,
+          "title": "Senior WPF Engineer",
+          "correct": false
+        },
+        {
+          "job_id": 3701370623,
+          "title": "RIS Senior Software Engineer",
+          "correct": false
+        },
+        {
+          "job_id": 3693047106,
+          "title": "Construction Scheduling Engineer",
+          "correct": false
+        },
+        {
+          "job_id": 3693054441,
+          "title": "GCS Systems Engineer 73463",
+          "correct": false
+        },
+        {
+          "job_id": 3693043843,
+          "title": "Transportation Project Engineer",
+          "correct": false
+        },
+        {
+          "job_id": 3693047170,
+          "title": "(Night Shift) Maritime Diesel Engine Analyst",
+          "correct": false
+        },
+        {
+          "job_id": 3693069640,
+          "title": "Civil Engineering Professional",
+          "correct": false
+        },
+        {
+          "job_id": 3701320140,
+          "title": "Design Engineer",
+          "correct": false
+        },
+        {
+          "job_id": 3701300677,
+          "title": "Lead Software Engineer-Monument.io",
+          "correct": false
+        },
+        {
+          "job_id": 3693585655,
+          "title": "Sr. Full Stack .NET Developer, contract",
+          "correct": true
+        }
+      ]
+    }
+  ]
+}

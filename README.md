@@ -28,6 +28,8 @@ Keyword search misses relevant jobs when the wording differs. This project searc
 |---|---|---|---|
 | Dense (numpy, bge-small) | 0.964 | 0.720 | 0.564 |
 | Dense (Chroma) | 0.964 | 0.720 | 0.564 |
+| BM25 (rank_bm25) | 1.000 | 0.728 | 0.486 |
+| Hybrid (RRF k=60, pool 50) | 0.964 | 0.860 | 0.593 |
 
 Per group (dense): title 1.000 / 0.833 / 0.850, descriptive 1.000 / 0.681 / 0.543, constraint 0.875 / 0.705 / 0.388 (hit@10 / MRR / P@10).
 
@@ -48,3 +50,4 @@ Agent structure and baseline habits follow [Observable Job Agent](https://github
 - 29/11/2026: Wrote 28 test queries (6 title, 14 descriptive, 8 constraint) with correctness rules checked against the database before any retriever was scored.
 - 30/11/2026: Queries v2: c05 now accepts "accounting" as well as "accountant" (it was inconsistent with d04). Only c05 changed. v1 and v2 dense results kept.
 - 01/12/2026: Recorded the dense baseline on queries v1 (sha 2e293514a6a0), then on v2 (sha 3f343fb32943): hit@10 0.964, MRR 0.720, P@10 0.564. numpy and Chroma give identical metrics. Search 0.72 vs 0.98 ms, query embedding 12.2 ms. Kept numpy as the core retriever. Results table above.
+- 02/12/2026: Added BM25 and hybrid (RRF k=60, pool 50), settings fixed before scoring. Hybrid MRR 0.860 vs dense 0.720; P@10 0.593 vs 0.564. Constraint queries c01 and c08 not solved by fusion. Median latency: dense 17.1 ms, BM25 35.6 ms, hybrid 58.8 ms.

@@ -30,3 +30,14 @@ Rules are title-based and undercount. For d01, three Cloud/Data Architect postin
 Dense retrieval drops half of a compound query. For d06 (React front end and Node backend) the top 8 were React front-end roles without Node. For c08 (contract + Texas) all ten were software engineers with neither constraint applied. For t05 ("data analyst") three of ten were Data Engineers.
 
 add the miss analysis from before (compound queries lose half their constraints in c08 and d06, "data analyst" returned data engineers, rules undercount true relevance) and the c05 rule fix.
+
+## Fusion results (queries v2)
+Hybrid (RRF k=60, pool 50) has the best overall MRR (0.860 vs dense 0.720, BM25 0.728). P@10 is 0.593 vs 0.564 (dense) and 0.486 (BM25), a difference within noise on 28 queries. Against dense, 8 queries improved the rank of the first correct result and 3 declined.
+Hybrid lowers P@10 on some title queries (t01, t02, t03, t06 each by 0.1-0.2): merging in BM25's weaker results dilutes lists that dense already got right.
+Constraint queries are not solved. c08 (contract + Texas) is a miss for dense and hybrid, and in BM25 the first correct job sits at rank 10. c01 (remote python developer) has a correct job at rank 1 under hybrid but only 1 of 10 results is correct.
+
+## Rule limits seen in hybrid results
+Title rules undercount. In c07, "Senior Java/Embedded/C++ Software Engineer" were rejected by the exact-phrase rule. In d11, "Software Engineer in Test" and "Testing Engineer" were rejected. In d08, "Tenant Coordinator" and "Lease Administrator" were rejected. Reported precision is a lower bound, and its error may differ between retrievers.
+
+## Latency
+Median per query (run_eval, includes query embedding): dense 17.1 ms, BM25 35.6 ms, hybrid 58.8 ms. BM25 (rank_bm25) is the slowest component.

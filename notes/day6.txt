@@ -1,0 +1,3 @@
+BM25 reads whole description whereas the ednse retriever was reading 512 tokens only
+
+bm25 gets the remote job in c01 at 10 place and hybrid moves it up to 1st but the precision is still at 0.1 i.e on 1 of 10 jobs is including remote

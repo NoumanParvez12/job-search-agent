@@ -19,11 +19,19 @@ from rules import load_jobs , matching_ids
 
 def get_retriever(name):
   if name == "dense":
-    from src.retrieval.dense import DenseRetriever
-    return DenseRetriever()
+      from src.retrieval.dense import DenseRetriever
+      return DenseRetriever()
   if name == "chroma":
-    from src.retrieval.chroma_store import ChromaRetriever
-    return ChromaRetriever()
+      from src.retrieval.chroma_store import ChromaRetriever
+      return ChromaRetriever()
+  if name == "bm25":
+      from src.retrieval.bm25 import BM25Retriever
+      return BM25Retriever()
+  if name == "hybrid":
+      from src.retrieval.bm25 import BM25Retriever
+      from src.retrieval.dense import DenseRetriever
+      from src.retrieval.hybrid import HybridRetriever
+      return HybridRetriever(DenseRetriever(), BM25Retriever())
   raise SystemExit(f"unknown retriever: {name}")
 
 def score(ranked_ids, correct, k):
