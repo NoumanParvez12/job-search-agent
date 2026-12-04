@@ -41,3 +41,11 @@ Title rules undercount. In c07, "Senior Java/Embedded/C++ Software Engineer" wer
 
 ## Latency
 Median per query (run_eval, includes query embedding): dense 17.1 ms, BM25 35.6 ms, hybrid 58.8 ms. BM25 (rank_bm25) is the slowest component.
+
+## API latency (hybrid, one machine, 10 requests per query after warm-up)
+Median total 29.5-35.6 ms (embedding 14.6-19.2 ms, BM25 11.8-18.5 ms, dense search and fusion about 0 ms). The first request after startup was slower (embed 119 ms vs about 25 ms warm), consistent with model warm-up.
+Rare BM25 spikes: 475 ms once, and about 210 ms in 2 of 40 timed requests, on different queries each time, so not query-specific. Cause not investigated.
+run_eval's hybrid median (58.8 ms) is higher because the evaluation set has many long descriptive queries. Query length probably drives it, but this wasn't measured.
+
+## Data quality seen through the API
+Many postings are recruiter messages with little job content, and some rank first on title match alone (for example "java developer W2"). Some experience_level and work_type labels contradict the text (an "Entry level" posting asking for 2+ years of experience, a FULL_TIME posting describing a contract), so filters on these columns will be unreliable.

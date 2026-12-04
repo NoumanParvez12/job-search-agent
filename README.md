@@ -2,7 +2,7 @@
 
 A job search system that compares keyword, semantic and hybrid retrieval on a real jobs dataset, with a tool-calling agent on top. Built to explore how retrieval, ranking and LLM agents work together, with every change measured against a saved baseline.
 
-**Status: in progress.** Data ingestion, the dense retriever and the evaluation set are done. BM25, hybrid retrieval, the API and the agent are planned.
+**Status: in progress.** Data ingestion, dense/BM25/hybrid retrieval, the evaluation set and a FastAPI search service are done. The agent, re-ranker and Docker are planned.
 
 ## Problem
 Keyword search misses relevant jobs when the wording differs. This project searches jobs by meaning and lets a user find roles through conversation.
@@ -31,11 +31,41 @@ Keyword search misses relevant jobs when the wording differs. This project searc
 | BM25 (rank_bm25) | 1.000 | 0.728 | 0.486 |
 | Hybrid (RRF k=60, pool 50) | 0.964 | 0.860 | 0.593 |
 
+Hybrid improves MRR by 0.14 over dense, but P@10 barely changes and constraint queries (remote, location, work type) are not solved. Precision is a lower bound on true relevance, because rules match on titles.
+
 Per group (dense): title 1.000 / 0.833 / 0.850, descriptive 1.000 / 0.681 / 0.543, constraint 0.875 / 0.705 / 0.388 (hit@10 / MRR / P@10).
 
 Query embedding takes 12.2 ms (median), about 17x the exact numpy search (0.72 ms). Chroma's approximate index took 0.98 ms and agreed on 99.6% of top-10 positions. At 13,965 vectors, brute-force numpy is fast enough. One machine, 28 queries, warm model.
 
 hit@10 is near its ceiling (27 of 28 queries hit), so retrievers are compared on MRR and P@10. Precision is a lower bound on true relevance, because rules match on titles.
+
+
+## Run the API
+Requires `data/jobs.db` and the embeddings (see [data/README.md](data/README.md) and `src/ingestion/`, `src/retrieval/embed.py`).
+
+```powershell
+uv run uvicorn src.api.main:app --port 8000
+```
+
+Open http://127.0.0.1:8000/docs for an interactive page, or call it directly:
+
+```powershell
+Invoke-RestMethod "http://127.0.0.1:8000/search?q=python%20developer&retriever=hybrid&k=5"
+```
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /search?q=...&retriever=dense\|bm25\|hybrid&k=10` | Top-k jobs for a query (default retriever: hybrid, k up to 50) |
+| `GET /jobs/{job_id}` | Full posting |
+| `GET /health` | Status and job count |
+
+Notes:
+- `score` is only comparable within one retriever, for ordering: cosine similarity (dense), raw BM25 score (bm25) or reciprocal rank fusion score (hybrid).
+- Every response includes `timings_ms` per stage (query embedding, dense search, BM25, fusion, database lookup).
+- Retrievers load once at startup, followed by a warm-up search.
+- Warm hybrid latency on my machine: median 30-35 ms per request (embedding 15-19 ms, BM25 about 12 ms), with rare BM25 spikes above 200 ms. One machine, short queries.
+
+Tests: `uv run pytest` (the API tests load the real model and data, so they take about 25 seconds).
 
 ## Tech
 Python, SQLite, Sentence Transformers, numpy, rank_bm25, LangGraph, FastAPI, Docker. PyTorch for the re-ranker if time allows.
@@ -51,3 +81,4 @@ Agent structure and baseline habits follow [Observable Job Agent](https://github
 - 30/11/2026: Queries v2: c05 now accepts "accounting" as well as "accountant" (it was inconsistent with d04). Only c05 changed. v1 and v2 dense results kept.
 - 01/12/2026: Recorded the dense baseline on queries v1 (sha 2e293514a6a0), then on v2 (sha 3f343fb32943): hit@10 0.964, MRR 0.720, P@10 0.564. numpy and Chroma give identical metrics. Search 0.72 vs 0.98 ms, query embedding 12.2 ms. Kept numpy as the core retriever. Results table above.
 - 02/12/2026: Added BM25 and hybrid (RRF k=60, pool 50), settings fixed before scoring. Hybrid MRR 0.860 vs dense 0.720; P@10 0.593 vs 0.564. Constraint queries c01 and c08 not solved by fusion. Median latency: dense 17.1 ms, BM25 35.6 ms, hybrid 58.8 ms.
+- 04/12/2026: Added a FastAPI service (`/search` with dense, BM25 and hybrid, `/jobs/{id}`, `/health`) with per-stage timing in the logs; retrievers load once at startup. Warm hybrid latency median 30-35 ms, rare BM25 spikes above 200 ms. 4 tests passing.
