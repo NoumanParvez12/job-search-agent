@@ -61,3 +61,8 @@ Dense retrieval reads roughly 2,000 characters per posting (512 tokens, approxim
 **Other observations.** Gaps sometimes list things the query did not ask for (location, contract type), and matched items sometimes repeat metadata fields (Full-time, Contract). The LLM score is mostly round numbers (for example 100, 90, 85, 70, 65), so it is an ordering label, not a calibrated probability.
 
 Next: prompt v2 (excerpt declared as truncated, gaps worded as "not shown in the excerpt"), then 800-character excerpts, each tested on its own.
+
+## Agent, prompt v2 (same model, 30 candidates, same 400-character excerpts)
+Change: told the model that each posting is only the first ~400 characters, and to word gaps as "not shown in the excerpt: ...", never "the posting does not mention".
+Pipeline query: the three gaps that were false in v1 (SQL at char 588 and 1265, pipelines at char 605) are now worded as "not shown in the excerpt" and are accurate. Metadata items (Full-time, Contract) no longer appear in matched for the remote query. The job whose matched and gaps contradicted each other in v1 (3694101447) is no longer in the top 5; not shown to be caused by the prompt.
+Not fixed: ranking is still driven by the excerpt (job 3693051916 ranks last because its SQL requirement sits at char 1265), some gaps are not things the query asked for, and the Texas query still returns 2 jobs. Three queries, one run each.

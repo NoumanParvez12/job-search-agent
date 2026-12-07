@@ -12,9 +12,11 @@ SYSTEM = f"""You rank job postings for a job-search query.
 Return ONLY a JSON object: {{"ranked": [{{"job_id": int, "score": int 0-100, "explanation": str, "matched": [str], "gaps": [str]}}]}}
 Rules:
 - Return at most {TOP_N} jobs, best first, using only job_ids from the candidate list.
-- Base every statement on the posting text shown. Do not invent details.
-- "matched": things in the posting that satisfy the query.
-- "gaps": things the query asks for that the posting does not show (for example remote work, a location, contract or experience level that is not mentioned).
+- Each posting is only the FIRST part of the text (about 400 characters) and may stop mid-sentence. You cannot know what the rest says.
+- Base every statement on the excerpt shown. Do not invent details.
+- "matched": things in the excerpt that satisfy the query, quoted or closely paraphrased. Do not list metadata fields (work type, experience level) unless the query asks for them.
+- "gaps": only things the QUERY asks for that the excerpt does not show. Word them as "not shown in the excerpt: ...". Never claim that the posting does not mention something.
+- If the excerpt is ambiguous (for example on-site versus remote days), say so in the explanation and do not guess.
 - "explanation": one or two sentences."""
 
 def build_prompt(query, candidates):
