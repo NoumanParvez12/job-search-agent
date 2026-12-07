@@ -2,7 +2,7 @@ import re
 import sqlite3
 import sys
 
-LIMIT = 400   # characters of each description the agent saw
+LIMIT = 800   # characters of each description the agent saw
 terms, ids = sys.argv[1].split(","), sys.argv[2:]
 con = sqlite3.connect("data/jobs.db")
 for jid in ids:

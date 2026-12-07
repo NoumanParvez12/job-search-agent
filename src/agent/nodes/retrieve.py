@@ -1,7 +1,7 @@
 import sqlite3
 
 RETRIEVE_K = 30
-SNIPPET_CHARS = 400
+SNIPPET_CHARS = 800
 
 
 def make_retrieve_node(retriever, db="data/jobs.db", k=RETRIEVE_K):
