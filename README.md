@@ -2,7 +2,7 @@
 
 A job search system that compares keyword, semantic and hybrid retrieval on a real jobs dataset, with a tool-calling agent on top. Built to explore how retrieval, ranking and LLM agents work together, with every change measured against a saved baseline.
 
-**Status: in progress.** Data ingestion, dense/BM25/hybrid retrieval, the evaluation set and a FastAPI search service are done. The agent, re-ranker and Docker are planned.
+**Status: in progress.** Data ingestion, dense/BM25/hybrid retrieval, the evaluation set, a FastAPI search service and a first LangGraph agent (retrieve, then LLM rank) are done. Filters and a reformulation loop, agent evaluation, a re-ranker and Docker are planned.
 
 ## Problem
 Keyword search misses relevant jobs when the wording differs. This project searches jobs by meaning and lets a user find roles through conversation.
@@ -38,6 +38,10 @@ Per group (dense): title 1.000 / 0.833 / 0.850, descriptive 1.000 / 0.681 / 0.54
 Query embedding takes 12.2 ms (median), about 17x the exact numpy search (0.72 ms). Chroma's approximate index took 0.98 ms and agreed on 99.6% of top-10 positions. At 13,965 vectors, brute-force numpy is fast enough. One machine, 28 queries, warm model.
 
 hit@10 is near its ceiling (27 of 28 queries hit), so retrievers are compared on MRR and P@10.
+
+## Agent
+`uv run python -m src.agent.run "remote python developer"` retrieves 30 candidates with hybrid search, then an LLM returns the top 5 with a fit score, matched items and gaps, based on the first 800 characters of each posting. Configuration used so far: Groq, openai/gpt-oss-120b, temperature 0, prompt v2, 800-character excerpts, 30 candidates. The fit score is an ordering label, not a calibrated probability.
+The agent has not been scored on the 28 test queries yet. Findings so far are from three queries checked by hand: [docs/findings.md](docs/findings.md).
 
 ## Run the API
 Requires `data/jobs.db` and the embeddings (see [data/README.md](data/README.md) and `src/ingestion/`, `src/retrieval/embed.py`).
@@ -81,3 +85,7 @@ Agent structure and baseline habits follow [Observable Job Agent](https://github
 - 01/12/2026: Recorded the dense baseline on queries v1 (sha 2e293514a6a0), then on v2 (sha 3f343fb32943): hit@10 0.964, MRR 0.720, P@10 0.564. numpy and Chroma give identical metrics. Search 0.72 vs 0.98 ms, query embedding 12.2 ms. Kept numpy as the core retriever. Results table above.
 - 02/12/2026: Added BM25 and hybrid (RRF k=60, pool 50), settings fixed before scoring. Hybrid MRR 0.860 vs dense 0.720; P@10 0.593 vs 0.564. Constraint queries c01 and c08 not solved by fusion. Median latency: dense 17.1 ms, BM25 35.6 ms, hybrid 58.8 ms.
 - 04/12/2026: Added a FastAPI service (`/search` with dense, BM25 and hybrid, `/jobs/{id}`, `/health`) with per-stage timing in the logs; retrievers load once at startup. Warm hybrid latency median 30-35 ms, rare BM25 spikes above 200 ms. 4 tests passing.
+- 07/12/2026: Added a LangGraph agent: hybrid retrieval of 30 candidates, then an LLM (Groq, openai/gpt-oss-120b, temperature 0) explains and ranks the top 5 with matched items and gaps. LLM calls are capped and cached on disk, and failures fall back to retrieval order and are recorded in state. Tests run with a fake LLM (8 tests passing in total).
+- 07/12/2026: Checked the agent's claims against full postings (tag `agent-prompt-v1`, 400-character excerpts). One remote claim was wrong (an on-site schedule read as remote), and all three false "not mentioned" claims in the pipeline query pointed at text after the excerpt. Details in docs/findings.md.
+- 07/12/2026: Prompt v2 (tag `agent-prompt-v2`): told the model each posting is truncated and to word gaps as "not shown in the excerpt". The three false claims became accurate statements on the same jobs. Three queries, one run each, not scored.
+- 07/12/2026: Excerpts raised from 400 to 800 characters (tag `agent-excerpt-800`). Spot check: 4 of 4 quoted passages from deeper in postings were present in the text. Candidate-pool check for "contract software engineer in Texas": retrieval is the limit (the model dropped no valid candidates), which motivates filters before retrieval.
