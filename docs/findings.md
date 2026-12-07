@@ -49,3 +49,15 @@ run_eval's hybrid median (58.8 ms) is higher because the evaluation set has many
 
 ## Data quality seen through the API
 Many postings are recruiter messages with little job content, and some rank first on title match alone (for example "java developer W2"). Some experience_level and work_type labels contradict the text (an "Entry level" posting asking for 2+ years of experience, a FULL_TIME posting describing a contract), so filters on these columns will be unreliable.
+
+## Agent, prompt v1 (openai/gpt-oss-120b on Groq, 30 candidates, 400-character excerpts)
+**Remote claims.** Checked against full postings for "remote python developer": of 5 returned jobs, the remote-related claims were supported for 4 and wrong for 1 (job 3694101447: matched "Hybrid (Tuesday-Thursday remote)", but the posting lists Tuesday-Thursday as on-site days and never says remote). Its gaps field contradicted its matched field, and validation did not catch it. Small sample, and only remote claims were checked.
+
+**Absence claims come from the truncated excerpt.** For the pipeline query, three "absence" claims in gaps were checked against full postings. In all three, the information the LLM called missing starts after the 400-character excerpt it was given: SQL at char 588 (job 3691795980, "Strong understanding of SQL") and char 1265 (job 3693051916, "Strong SQL skills"), and pipelines at char 605 (job 3701315556, DATA PIPELINES listed as required). The model's statements about what it did see were accurate (for example "complex SQL queries" at char 286 in job 3701315556). Prompt v1 did not tell the model that the text was truncated, so it wrote "no mention" about the whole posting. Three jobs, so this is a pattern, not a rate.
+Dense retrieval reads roughly 2,000 characters per posting (512 tokens, approximate conversion), so the LLM sees much less than the retriever did.
+
+**Constraint query.** For "contract software engineer in Texas", hybrid retrieval alone returned no job satisfying the c08 rule in its top 10. The agent returned two jobs (3693585655, 3693050076), and the posting text of both states Houston and contract. One of them was BM25's top result in the Day 6 check. The model returned 2 jobs, not 5. One query, not a result.
+
+**Other observations.** Gaps sometimes list things the query did not ask for (location, contract type), and matched items sometimes repeat metadata fields (Full-time, Contract). The LLM score is mostly round numbers (for example 100, 90, 85, 70, 65), so it is an ordering label, not a calibrated probability.
+
+Next: prompt v2 (excerpt declared as truncated, gaps worded as "not shown in the excerpt"), then 800-character excerpts, each tested on its own.

@@ -14,4 +14,7 @@ data\raw\
 *.db
 data/jobs.db
 data/*.npy
-data/chroma
+data/chroma.env
+.env
+data/llm_cache/
+data/chroma/

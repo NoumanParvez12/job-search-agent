@@ -37,8 +37,7 @@ Per group (dense): title 1.000 / 0.833 / 0.850, descriptive 1.000 / 0.681 / 0.54
 
 Query embedding takes 12.2 ms (median), about 17x the exact numpy search (0.72 ms). Chroma's approximate index took 0.98 ms and agreed on 99.6% of top-10 positions. At 13,965 vectors, brute-force numpy is fast enough. One machine, 28 queries, warm model.
 
-hit@10 is near its ceiling (27 of 28 queries hit), so retrievers are compared on MRR and P@10. Precision is a lower bound on true relevance, because rules match on titles.
-
+hit@10 is near its ceiling (27 of 28 queries hit), so retrievers are compared on MRR and P@10.
 
 ## Run the API
 Requires `data/jobs.db` and the embeddings (see [data/README.md](data/README.md) and `src/ingestion/`, `src/retrieval/embed.py`).
