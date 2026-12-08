@@ -4,6 +4,8 @@ import sqlite3
 import numpy as np
 from rank_bm25 import BM25Okapi
 
+from src.retrieval.utils import top_pairs
+
 STOP = {"a", "an", "and", "are", "as", "at", "be", "by",  "for", "from", "in", "is",
         "it", "of", "on", "or", "that", "the", "to", "with", "will", "you", "your"}
 TOKEN = re.compile(r"[a-z0-9]+(?:[+#]+)?")      # keeps c++ and c#, splits ci/cd, node.js, front-end
@@ -19,11 +21,8 @@ class BM25Retriever:
     docs = [tokenize(f"{r[1]}. {r[2]}") for r in rows]   # same text as the embeddings, but untruncated
     self.bm25 = BM25Okapi(docs)
 
-  def search(self, query: str, k: int = 10):
-    scores = self.bm25.get_scores(tokenize(query))
-    top = np.argpartition(-scores, k)[:k]
-    top = top[np.argsort(-scores[top])]
-    return [(int(self.ids[i]), float(scores[i])) for i in top]
+  def search(self, query: str, k: int = 10, mask=None):
+    return top_pairs(self.bm25.get_scores(tokenize(query)), self.ids, k, mask)
 
 
 if __name__ == "__main__":

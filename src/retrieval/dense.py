@@ -3,6 +3,8 @@ import sqlite3
 import numpy as np
 from sentence_transformers import SentenceTransformer
 
+from src.retrieval.utils import top_pairs
+
 class DenseRetriever:
   def __init__(self, data_dir="data", db="data/jobs.db"):
     self.emb = np.load(f"{data_dir}/embeddings.npy")
@@ -14,14 +16,12 @@ class DenseRetriever:
   def encode(self, query: str):
       return self.model.encode([query], normalize_embeddings=True)[0]
 
-  def search_vec(self, q, k: int = 10):
-      scores = self.emb @ q                       # cosine similarity (vectors are unit length)
-      top = np.argpartition(-scores, k)[:k]       # k best, unordered
-      top = top[np.argsort(-scores[top])]         # sort those k
-      return [(int(self.ids[i]), float(scores[i])) for i in top]
+  def search_vec(self, q, k: int = 10, mask=None):
+    return top_pairs(self.emb @ q, self.ids, k, mask)
 
-  def search(self, query: str, k: int = 10):
-      return self.search_vec(self.encode(query), k)
+
+  def search(self, query: str, k: int = 10, mask=None):
+    return self.search_vec(self.encode(query), k, mask)
 
   def title(self, job_id: int) -> str:
     return self.con.execute("SELECT title FROM jobs WHERE job_id = ?", (job_id,)).fetchone()[0]
