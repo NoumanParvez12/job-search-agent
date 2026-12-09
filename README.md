@@ -39,6 +39,15 @@ Query embedding takes 12.2 ms (median), about 17x the exact numpy search (0.72 m
 
 hit@10 is near its ceiling (27 of 28 queries hit), so retrievers are compared on MRR and P@10.
 
+### Agent vs hybrid (k=5, same 28 queries and rules)
+| System | hit@5 | MRR | P@5 |
+|---|---|---|---|
+| Hybrid (RRF) | 0.964 | 0.860 | 0.629 |
+| Agent, no filters (Groq openai/gpt-oss-120b, prompt v2, 800-char excerpts, 30 candidates) | 1.000 | 0.899 | 0.707 |
+| Agent + constraint filters | 1.000 | 0.899 | 0.743 |
+
+Filters changed 3 of 28 queries (c01, c03, c08); all others were identical. Rules match titles and overlap with the filter columns, so constraint gains partly measure agreement with the labels. The agent configuration was tuned while looking at three of these queries, so this is not a held-out result.
+
 ## Agent
 `uv run python -m src.agent.run "remote python developer"` retrieves 30 candidates with hybrid search, then an LLM returns the top 5 with a fit score, matched items and gaps, based on the first 800 characters of each posting. Configuration used so far: Groq, openai/gpt-oss-120b, temperature 0, prompt v2, 800-character excerpts, 30 candidates. The fit score is an ordering label, not a calibrated probability.
 The agent has not been scored on the 28 test queries yet. Findings so far are from three queries checked by hand: [docs/findings.md](docs/findings.md).
@@ -89,3 +98,4 @@ Agent structure and baseline habits follow [Observable Job Agent](https://github
 - 07/12/2026: Checked the agent's claims against full postings (tag `agent-prompt-v1`, 400-character excerpts). One remote claim was wrong (an on-site schedule read as remote), and all three false "not mentioned" claims in the pipeline query pointed at text after the excerpt. Details in docs/findings.md.
 - 07/12/2026: Prompt v2 (tag `agent-prompt-v2`): told the model each posting is truncated and to word gaps as "not shown in the excerpt". The three false claims became accurate statements on the same jobs. Three queries, one run each, not scored.
 - 07/12/2026: Excerpts raised from 400 to 800 characters (tag `agent-excerpt-800`). Spot check: 4 of 4 quoted passages from deeper in postings were present in the text. Candidate-pool check for "contract software engineer in Texas": retrieval is the limit (the model dropped no valid candidates), which motivates filters before retrieval.
+- 09/12/2026: Scored the agent on the 28 frozen queries at k=5 (hybrid baseline, agent without and with constraint filters). Filters changed 3 queries; one query had fallen back to retrieval order because of Groq's daily token limit and was rerun. Details in README and docs/findings.md.

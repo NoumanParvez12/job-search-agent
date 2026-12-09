@@ -58,7 +58,7 @@ def main():
     queries = yaml.safe_load(open(qpath, encoding="utf-8"))
     if args.limit:
         queries = queries[:args.limit]
-    qhash = short_hash(qpath.read_text(encoding="utf-8"))
+    qhash = hashlib.sha256(qpath.read_bytes()).hexdigest()[:12]
 
     df = load_jobs()
     titles = dict(zip(df["job_id"], df["title"], strict=True))
