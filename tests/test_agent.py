@@ -1,5 +1,6 @@
 import json
 import sqlite3
+import numpy as np
 
 import pytest
 
@@ -7,8 +8,11 @@ from src.agent.graph import build_graph
 from src.agent.llm import BudgetExceeded, LLMClient
 
 class FakeRetriever:
-  def search(self, query, k=10):
-    return [(i, 1.0 / i) for i in range(1,9)][:k]
+  ids = np.arange(1, 9)
+
+  def search(self, query, k=10, mask=None):
+      out = [(int(i), 1.0 / i) for i in self.ids if mask is None or mask[i - 1]]
+      return out[:k]
 
 class FakeLLM:
   def __init__(self, reply=None, exc=None):

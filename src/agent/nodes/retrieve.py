@@ -1,12 +1,21 @@
 import sqlite3
 
+import numpy as np
+
+from src.agent.filters import Constraints, active_filters, filter_job_ids
+
 RETRIEVE_K = 30
 SNIPPET_CHARS = 800
 
 
 def make_retrieve_node(retriever, db="data/jobs.db", k=RETRIEVE_K):
     def retrieve(state):
-        results = retriever.search(state["query"], k=k)
+        kwargs = {}
+        c = Constraints(**(state.get("constraints") or {}))
+        if active_filters(c):
+            allowed = np.array(filter_job_ids(c, db), dtype=np.int64)
+            kwargs["mask"] = np.isin(retriever.ids, allowed)
+        results = retriever.search(state["query"], k=k, **kwargs)
         ids = [j for j, _ in results]
         if not ids:
             return {"candidates": [], "errors": ["retrieval returned nothing"]}

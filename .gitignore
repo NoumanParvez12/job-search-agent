@@ -10,7 +10,7 @@ wheels/
 .venv
 
 
-data\raw\
+data/raw/
 *.db
 data/jobs.db
 data/*.npy
