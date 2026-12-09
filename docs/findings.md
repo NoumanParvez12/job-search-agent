@@ -71,3 +71,10 @@ Not fixed: ranking is still driven by the excerpt (job 3693051916 ranks last bec
 Of the 30 candidates, 4 are CONTRACT jobs in Texas by metadata: 2 are software roles (3693050076, 3693585655), which are exactly the 2 the agent returned, and 2 are not (Design Engineer, Maritime Diesel Engine Analyst). The model dropped no valid candidates. The c08 rule counts 14 matching jobs in the corpus, but at most 1-2 of them are in the 30 candidates, so retrieval recall is the limit: hybrid ranks by topic and barely reacts to "contract" or "Texas".
 Five Texas software roles in the pool are labeled FULL_TIME; work_type has contradicted posting text before, so some may be mislabeled (not checked).
 Implication: constraints should filter before retrieval, with a fallback because the labels are unreliable (work_type and experience_level sometimes contradict the text, location is often just "United States", remote_allowed is about 85% null).
+
+## Agent with filters (extract, filter before retrieval, bounded relaxation) - manual runs
+Extraction was correct on all four queries (CONTRACT+TX; remote; CONTRACT; none). Matching jobs: 149, 2,293, 1,665 and 13,965 (no constraint).
+"contract software engineer in Texas": the unfiltered agent returned 2 jobs and its 30 candidates held 4 Texas contract jobs by label; with the filter, retrieval searched 149 matching jobs and the agent returned 5. [Spot check of 2 returned jobs against the text: ...]
+"remote python developer": 4 of 5 results are fully remote or "Remote USA" by their text; the fifth is a hybrid schedule. The remote filter is a loose text match (any mention of "remote" in title or description).
+The pipeline query has no constraints; its result is identical to the unfiltered run.
+Cost: one extra LLM call per uncached query (1.5-3.5 s observed once each). A 429 on one run was retried by the client and succeeded.

@@ -1,0 +1,176 @@
+{
+  "retriever": "agent_nofilter",
+  "k": 5,
+  "date": "2026-12-09",
+  "queries_sha256_12": "5e26808c7703",
+  "config": {
+    "model": "openai/gpt-oss-120b",
+    "rank_prompt_sha": "e598c2373b0c",
+    "extract_prompt_sha": null,
+    "snippet_chars": 800,
+    "retrieve_k": 30,
+    "top_n": 5,
+    "filters": false
+  },
+  "summary": {
+    "title": {
+      "n": 3,
+      "hit": 1.0,
+      "mrr": 1.0,
+      "precision": 1.0,
+      "mean_returned": 5.0,
+      "degraded": 0
+    },
+    "overall": {
+      "n": 3,
+      "hit": 1.0,
+      "mrr": 1.0,
+      "precision": 1.0,
+      "mean_returned": 5.0,
+      "degraded": 0
+    }
+  },
+  "queries": [
+    {
+      "id": "t01",
+      "group": "title",
+      "query": "data engineer",
+      "pool": 53,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 1.0,
+      "precision_returned": 1.0,
+      "first_rank": 1,
+      "latency_ms": 14778.6,
+      "n_returned": 5,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 1,
+      "top": [
+        {
+          "job_id": 3694100515,
+          "title": "Data Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3693046545,
+          "title": "Azure Data Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3701315556,
+          "title": "Data Engineer (W2 ONLY)",
+          "correct": true
+        },
+        {
+          "job_id": 3701324765,
+          "title": "Senior Data Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3699084522,
+          "title": "Data Engineer IV",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "t02",
+      "group": "title",
+      "query": "staff accountant",
+      "pool": 54,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 1.0,
+      "precision_returned": 1.0,
+      "first_rank": 1,
+      "latency_ms": 5212.0,
+      "n_returned": 5,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 1,
+      "top": [
+        {
+          "job_id": 3693585683,
+          "title": "Staff Accountant",
+          "correct": true
+        },
+        {
+          "job_id": 3701318168,
+          "title": "Staff Accountant",
+          "correct": true
+        },
+        {
+          "job_id": 3693043945,
+          "title": "Staff Accountant- Family Office",
+          "correct": true
+        },
+        {
+          "job_id": 3693596617,
+          "title": "Staff Accountant",
+          "correct": true
+        },
+        {
+          "job_id": 3693068984,
+          "title": "Staff Accountant",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "t03",
+      "group": "title",
+      "query": "machine learning engineer",
+      "pool": 13,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 1.0,
+      "precision_returned": 1.0,
+      "first_rank": 1,
+      "latency_ms": 4037.1,
+      "n_returned": 5,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 1,
+      "top": [
+        {
+          "job_id": 3693067630,
+          "title": "Machine Learning Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3694159565,
+          "title": "Principal Machine Learning Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3697363380,
+          "title": "Senior Machine Learning Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3698000140,
+          "title": "Machine Learning Engineer - Notifications",
+          "correct": true
+        },
+        {
+          "job_id": 3693047703,
+          "title": "Machine Learning Engineer",
+          "correct": true
+        }
+      ]
+    }
+  ]
+}

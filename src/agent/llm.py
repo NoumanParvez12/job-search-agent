@@ -58,7 +58,12 @@ class LLMClient:
             text = self._call_api(system, user)
             path.write_text(text, encoding="utf-8")
             return text
-        except Exception as e:                            # rate limit, network, provider error
+        except Exception as e:  # noqa: BLE001  deliberate: provider errors must not crash the run
             last = e
-            time.sleep(2 ** attempt)
+            if getattr(e, "status_code", None) in (400, 401, 403, 404):
+                raise                                    # retrying cannot fix these
+            if "per day" in str(e) or "(TPD)" in str(e):
+                raise                                    # a daily quota will not clear in seconds
+            if attempt < self.retries:
+                time.sleep(15 * (attempt + 1))
     raise last

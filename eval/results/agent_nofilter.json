@@ -1,0 +1,1342 @@
+{
+  "retriever": "agent_nofilter",
+  "k": 5,
+  "date": "2026-12-09",
+  "queries_sha256_12": "5e26808c7703",
+  "config": {
+    "model": "openai/gpt-oss-120b",
+    "rank_prompt_sha": "e598c2373b0c",
+    "extract_prompt_sha": null,
+    "snippet_chars": 800,
+    "retrieve_k": 30,
+    "top_n": 5,
+    "filters": false
+  },
+  "summary": {
+    "title": {
+      "n": 6,
+      "hit": 1.0,
+      "mrr": 1.0,
+      "precision": 1.0,
+      "mean_returned": 5.0,
+      "degraded": 0
+    },
+    "descriptive": {
+      "n": 14,
+      "hit": 1.0,
+      "mrr": 0.833,
+      "precision": 0.6,
+      "mean_returned": 4.93,
+      "degraded": 0
+    },
+    "constraint": {
+      "n": 8,
+      "hit": 1.0,
+      "mrr": 0.938,
+      "precision": 0.675,
+      "mean_returned": 4.5,
+      "degraded": 0
+    },
+    "overall": {
+      "n": 28,
+      "hit": 1.0,
+      "mrr": 0.899,
+      "precision": 0.707,
+      "mean_returned": 4.82,
+      "degraded": 0
+    }
+  },
+  "queries": [
+    {
+      "id": "t01",
+      "group": "title",
+      "query": "data engineer",
+      "pool": 53,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 1.0,
+      "precision_returned": 1.0,
+      "first_rank": 1,
+      "latency_ms": 77.6,
+      "n_returned": 5,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 0,
+      "top": [
+        {
+          "job_id": 3694100515,
+          "title": "Data Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3693046545,
+          "title": "Azure Data Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3701315556,
+          "title": "Data Engineer (W2 ONLY)",
+          "correct": true
+        },
+        {
+          "job_id": 3701324765,
+          "title": "Senior Data Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3699084522,
+          "title": "Data Engineer IV",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "t02",
+      "group": "title",
+      "query": "staff accountant",
+      "pool": 54,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 1.0,
+      "precision_returned": 1.0,
+      "first_rank": 1,
+      "latency_ms": 46.7,
+      "n_returned": 5,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 0,
+      "top": [
+        {
+          "job_id": 3693585683,
+          "title": "Staff Accountant",
+          "correct": true
+        },
+        {
+          "job_id": 3701318168,
+          "title": "Staff Accountant",
+          "correct": true
+        },
+        {
+          "job_id": 3693043945,
+          "title": "Staff Accountant- Family Office",
+          "correct": true
+        },
+        {
+          "job_id": 3693596617,
+          "title": "Staff Accountant",
+          "correct": true
+        },
+        {
+          "job_id": 3693068984,
+          "title": "Staff Accountant",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "t03",
+      "group": "title",
+      "query": "machine learning engineer",
+      "pool": 13,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 1.0,
+      "precision_returned": 1.0,
+      "first_rank": 1,
+      "latency_ms": 55.5,
+      "n_returned": 5,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 0,
+      "top": [
+        {
+          "job_id": 3693067630,
+          "title": "Machine Learning Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3694159565,
+          "title": "Principal Machine Learning Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3697363380,
+          "title": "Senior Machine Learning Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3698000140,
+          "title": "Machine Learning Engineer - Notifications",
+          "correct": true
+        },
+        {
+          "job_id": 3693047703,
+          "title": "Machine Learning Engineer",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "t04",
+      "group": "title",
+      "query": "registered nurse",
+      "pool": 177,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 1.0,
+      "precision_returned": 1.0,
+      "first_rank": 1,
+      "latency_ms": 43.6,
+      "n_returned": 5,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 0,
+      "top": [
+        {
+          "job_id": 3693580793,
+          "title": "Registered Nurse, Burn Intensive Care Unit",
+          "correct": true
+        },
+        {
+          "job_id": 3693587289,
+          "title": "Registered Nurse, Cardiac Intensive Care Unit",
+          "correct": true
+        },
+        {
+          "job_id": 3699435020,
+          "title": "REGISTERED NURSE - EMERGENCY ROOM (RN - ER)",
+          "correct": true
+        },
+        {
+          "job_id": 3693581685,
+          "title": "Registered Nurse, Medical / Surgical",
+          "correct": true
+        },
+        {
+          "job_id": 3694115345,
+          "title": "RN Registered Nurse",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "t05",
+      "group": "title",
+      "query": "data analyst",
+      "pool": 42,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 1.0,
+      "precision_returned": 1.0,
+      "first_rank": 1,
+      "latency_ms": 40.7,
+      "n_returned": 5,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 0,
+      "top": [
+        {
+          "job_id": 3697351605,
+          "title": "Data Analyst III",
+          "correct": true
+        },
+        {
+          "job_id": 3693044446,
+          "title": "Data analyst II",
+          "correct": true
+        },
+        {
+          "job_id": 3693055421,
+          "title": "Data architect/Data analyst",
+          "correct": true
+        },
+        {
+          "job_id": 3694102891,
+          "title": "Data Analyst",
+          "correct": true
+        },
+        {
+          "job_id": 3701308803,
+          "title": "Data Analyst - Remote / Contract",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "t06",
+      "group": "title",
+      "query": "executive assistant",
+      "pool": 54,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 1.0,
+      "precision_returned": 1.0,
+      "first_rank": 1,
+      "latency_ms": 50.3,
+      "n_returned": 5,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 0,
+      "top": [
+        {
+          "job_id": 3699059579,
+          "title": "Executive Assistant",
+          "correct": true
+        },
+        {
+          "job_id": 3693596735,
+          "title": "Executive Assistant",
+          "correct": true
+        },
+        {
+          "job_id": 3693047226,
+          "title": "Executive Assistant",
+          "correct": true
+        },
+        {
+          "job_id": 3697382824,
+          "title": "Executive Assistant to CEO",
+          "correct": true
+        },
+        {
+          "job_id": 3701315902,
+          "title": "Executive Assistant",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "d01",
+      "group": "descriptive",
+      "query": "build and maintain pipelines that move data between cloud systems and write complex SQL",
+      "pool": 65,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 0.8,
+      "precision_returned": 0.8,
+      "first_rank": 1,
+      "latency_ms": 104.2,
+      "n_returned": 5,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 0,
+      "top": [
+        {
+          "job_id": 3701315556,
+          "title": "Data Engineer (W2 ONLY)",
+          "correct": true
+        },
+        {
+          "job_id": 3691795980,
+          "title": "Data Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3693070192,
+          "title": "Principal Data Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3701373490,
+          "title": "An, Database Developer",
+          "correct": false
+        },
+        {
+          "job_id": 3694101479,
+          "title": "Lead Data Engineer",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "d02",
+      "group": "descriptive",
+      "query": "turn business data into dashboards and reports for stakeholders using Tableau or Power BI",
+      "pool": 83,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 0.6,
+      "precision_returned": 0.6,
+      "first_rank": 1,
+      "latency_ms": 99.8,
+      "n_returned": 5,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 0,
+      "top": [
+        {
+          "job_id": 3694122335,
+          "title": "Business Intelligence Developer",
+          "correct": true
+        },
+        {
+          "job_id": 3693073112,
+          "title": "Sr. Tableau Developer",
+          "correct": false
+        },
+        {
+          "job_id": 3701301247,
+          "title": "Sr. Power BI Developer (PowerApps)",
+          "correct": true
+        },
+        {
+          "job_id": 3701305967,
+          "title": "Business Intelligence Analyst",
+          "correct": true
+        },
+        {
+          "job_id": 3699055896,
+          "title": "Tableau Architect",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "d03",
+      "group": "descriptive",
+      "query": "train, evaluate and deploy predictive models in production",
+      "pool": 50,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 0.3333,
+      "precision": 0.2,
+      "precision_returned": 0.2,
+      "first_rank": 3,
+      "latency_ms": 135.6,
+      "n_returned": 5,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 0,
+      "top": [
+        {
+          "job_id": 3694161427,
+          "title": "Principal MLOps Engineer",
+          "correct": false
+        },
+        {
+          "job_id": 3694163111,
+          "title": "ML Infrastructure Team Lead",
+          "correct": false
+        },
+        {
+          "job_id": 3693067630,
+          "title": "Machine Learning Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3697395900,
+          "title": "Software Engineering Intern",
+          "correct": false
+        },
+        {
+          "job_id": 3693583953,
+          "title": "ML Ops Engineer",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "d04",
+      "group": "descriptive",
+      "query": "own the month-end close, reconciliations and financial statements",
+      "pool": 405,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 0.8,
+      "precision_returned": 0.8,
+      "first_rank": 1,
+      "latency_ms": 69.4,
+      "n_returned": 5,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 0,
+      "top": [
+        {
+          "job_id": 3693588243,
+          "title": "Accounting Manager",
+          "correct": true
+        },
+        {
+          "job_id": 3694108167,
+          "title": "Accountant",
+          "correct": true
+        },
+        {
+          "job_id": 3699056795,
+          "title": "Finance Manager",
+          "correct": false
+        },
+        {
+          "job_id": 3693048156,
+          "title": "Staff Accountant",
+          "correct": true
+        },
+        {
+          "job_id": 3701322692,
+          "title": "Accounting Manager/Assistant Controller",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "d05",
+      "group": "descriptive",
+      "query": "greet visitors, answer phones and schedule appointments for the office",
+      "pool": 134,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 0.8,
+      "precision_returned": 0.8,
+      "first_rank": 1,
+      "latency_ms": 70.0,
+      "n_returned": 5,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 0,
+      "top": [
+        {
+          "job_id": 3693069836,
+          "title": "Receptionist/Office Specialist",
+          "correct": true
+        },
+        {
+          "job_id": 3693052253,
+          "title": "Receptionist",
+          "correct": true
+        },
+        {
+          "job_id": 3693583943,
+          "title": "Law Firm Receptionist/Administrative Assistant",
+          "correct": true
+        },
+        {
+          "job_id": 3701319294,
+          "title": "Dental Receptionist @ Advanced Dental Care of Lakewood Ranch",
+          "correct": true
+        },
+        {
+          "job_id": 3699080630,
+          "title": "Patient Services Associate - Groton, CT (On-site) Full Time - Bilingual Required (English & Spanish) - $20.00/hr",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "d06",
+      "group": "descriptive",
+      "query": "design and build web applications with a React front end and Node backend services",
+      "pool": 47,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 0.3333,
+      "precision": 0.2,
+      "precision_returned": 0.2,
+      "first_rank": 3,
+      "latency_ms": 97.9,
+      "n_returned": 5,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 0,
+      "top": [
+        {
+          "job_id": 3701317947,
+          "title": "UI Lead (JavaScript)",
+          "correct": false
+        },
+        {
+          "job_id": 3693048273,
+          "title": "UI Web Architect",
+          "correct": false
+        },
+        {
+          "job_id": 3693069022,
+          "title": "Software Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3701326637,
+          "title": "Frontend Developer",
+          "correct": false
+        },
+        {
+          "job_id": 3693045682,
+          "title": "front end react developer",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "d07",
+      "group": "descriptive",
+      "query": "cold call prospects, run product demos and close new business to hit a quota",
+      "pool": 370,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 0.8,
+      "precision_returned": 0.8,
+      "first_rank": 1,
+      "latency_ms": 95.8,
+      "n_returned": 5,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 0,
+      "top": [
+        {
+          "job_id": 3701152421,
+          "title": "Outside Sales Representative",
+          "correct": true
+        },
+        {
+          "job_id": 3694102580,
+          "title": "Outside Sales Representative",
+          "correct": true
+        },
+        {
+          "job_id": 3701329061,
+          "title": "Sales And Marketing Representative",
+          "correct": false
+        },
+        {
+          "job_id": 3693048570,
+          "title": "Inside Sales Representative",
+          "correct": true
+        },
+        {
+          "job_id": 3694102911,
+          "title": "Inside Sales Representative",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "d08",
+      "group": "descriptive",
+      "query": "collect rent, coordinate repairs with vendors and handle tenant complaints",
+      "pool": 64,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 0.5,
+      "precision": 0.2,
+      "precision_returned": 0.25,
+      "first_rank": 2,
+      "latency_ms": 74.6,
+      "n_returned": 4,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 0,
+      "top": [
+        {
+          "job_id": 3689601907,
+          "title": "Tenant Coordinator",
+          "correct": false
+        },
+        {
+          "job_id": 3693045496,
+          "title": "Assistant Property Manager",
+          "correct": true
+        },
+        {
+          "job_id": 3693072591,
+          "title": "Assistant Real Estate Manager",
+          "correct": false
+        },
+        {
+          "job_id": 3693045265,
+          "title": "Office Assistant",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "d09",
+      "group": "descriptive",
+      "query": "operate a forklift, pick and pack orders and receive incoming shipments",
+      "pool": 181,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 0.4,
+      "precision_returned": 0.4,
+      "first_rank": 1,
+      "latency_ms": 72.2,
+      "n_returned": 5,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 0,
+      "top": [
+        {
+          "job_id": 3697351606,
+          "title": "Forklift Operator I",
+          "correct": true
+        },
+        {
+          "job_id": 3701199554,
+          "title": "Order Fulfillment Specialist",
+          "correct": false
+        },
+        {
+          "job_id": 3697379705,
+          "title": "Technician I, Logistics Shipping Operator",
+          "correct": false
+        },
+        {
+          "job_id": 3701367451,
+          "title": "Forklift Operator",
+          "correct": true
+        },
+        {
+          "job_id": 3693068479,
+          "title": "Fulfillment Worker",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "d10",
+      "group": "descriptive",
+      "query": "coordinate timelines, budgets and stakeholders to deliver projects on schedule",
+      "pool": 412,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 1.0,
+      "precision_returned": 1.0,
+      "first_rank": 1,
+      "latency_ms": 67.4,
+      "n_returned": 5,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 0,
+      "top": [
+        {
+          "job_id": 3693048438,
+          "title": "IT Program Manager",
+          "correct": true
+        },
+        {
+          "job_id": 3701196742,
+          "title": "Project Manager PMP",
+          "correct": true
+        },
+        {
+          "job_id": 3693046845,
+          "title": "Telecom Project Manager",
+          "correct": true
+        },
+        {
+          "job_id": 3693070049,
+          "title": "Technical Project Manager - Data Integration",
+          "correct": true
+        },
+        {
+          "job_id": 3693072362,
+          "title": "Senior Project Manager",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "d11",
+      "group": "descriptive",
+      "query": "write and run automated tests to catch bugs before each software release",
+      "pool": 84,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 0.5,
+      "precision": 0.8,
+      "precision_returned": 0.8,
+      "first_rank": 2,
+      "latency_ms": 84.1,
+      "n_returned": 5,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 0,
+      "top": [
+        {
+          "job_id": 3697338865,
+          "title": "Software Engineer in Test",
+          "correct": false
+        },
+        {
+          "job_id": 3701319258,
+          "title": "SDET",
+          "correct": true
+        },
+        {
+          "job_id": 3694105342,
+          "title": "Quality Assurance Automation Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3693050564,
+          "title": "Software Test Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3693049352,
+          "title": "Senior Test Engineer with ISTQB",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "d12",
+      "group": "descriptive",
+      "query": "build CI/CD pipelines and manage cloud infrastructure with Terraform and Kubernetes",
+      "pool": 69,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 0.6,
+      "precision_returned": 0.6,
+      "first_rank": 1,
+      "latency_ms": 79.2,
+      "n_returned": 5,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 0,
+      "top": [
+        {
+          "job_id": 3699099797,
+          "title": "Senior Specialist - Cloud Engineering",
+          "correct": true
+        },
+        {
+          "job_id": 3693045375,
+          "title": "Cloud Infrastructure Engineer - Azure/Terraform",
+          "correct": true
+        },
+        {
+          "job_id": 3693054005,
+          "title": "Azure Architect",
+          "correct": false
+        },
+        {
+          "job_id": 3701306844,
+          "title": "DevOps Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3693069178,
+          "title": "Kubernetes Architect",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "d13",
+      "group": "descriptive",
+      "query": "resolve billing issues and handle customer complaints by phone and email",
+      "pool": 159,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 0.4,
+      "precision_returned": 0.4,
+      "first_rank": 1,
+      "latency_ms": 70.0,
+      "n_returned": 5,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 0,
+      "top": [
+        {
+          "job_id": 3644195109,
+          "title": "Call Center Representative",
+          "correct": true
+        },
+        {
+          "job_id": 3699079859,
+          "title": "AR Collection Specialist",
+          "correct": false
+        },
+        {
+          "job_id": 3693045799,
+          "title": "Customer Service Representative",
+          "correct": true
+        },
+        {
+          "job_id": 3697389165,
+          "title": "Billing Operations Analyst I",
+          "correct": false
+        },
+        {
+          "job_id": 3701307842,
+          "title": "Legal Billing Specialist",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "d14",
+      "group": "descriptive",
+      "query": "plan and run social media and email campaigns to grow brand awareness",
+      "pool": 221,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 0.8,
+      "precision_returned": 0.8,
+      "first_rank": 1,
+      "latency_ms": 77.3,
+      "n_returned": 5,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 0,
+      "top": [
+        {
+          "job_id": 3693587585,
+          "title": "Social Media and Email Marketing Manager",
+          "correct": true
+        },
+        {
+          "job_id": 3693048274,
+          "title": "Marketing Manager",
+          "correct": true
+        },
+        {
+          "job_id": 3693073590,
+          "title": "Director of Communications",
+          "correct": false
+        },
+        {
+          "job_id": 3693050241,
+          "title": "Senior Social Media Manager",
+          "correct": true
+        },
+        {
+          "job_id": 3693582837,
+          "title": "Social Media Manager",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "c01",
+      "group": "constraint",
+      "query": "remote python developer",
+      "pool": 32,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 0.4,
+      "precision_returned": 0.4,
+      "first_rank": 1,
+      "latency_ms": 75.3,
+      "n_returned": 5,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 0,
+      "top": [
+        {
+          "job_id": 3701329190,
+          "title": "Sr. Python Engineer / Tech Lead",
+          "correct": true
+        },
+        {
+          "job_id": 3694155249,
+          "title": "Devops Engineer with (Strong Python or .Net)",
+          "correct": true
+        },
+        {
+          "job_id": 3701195768,
+          "title": "BI Developer",
+          "correct": false
+        },
+        {
+          "job_id": 3693586589,
+          "title": "Frontend Web Developer (Machine Learning)",
+          "correct": false
+        },
+        {
+          "job_id": 3693047463,
+          "title": "IAM Developer",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "c02",
+      "group": "constraint",
+      "query": "entry level data analyst",
+      "pool": 8,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 0.4,
+      "precision_returned": 0.5,
+      "first_rank": 1,
+      "latency_ms": 78.6,
+      "n_returned": 4,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 0,
+      "top": [
+        {
+          "job_id": 3693068307,
+          "title": "Entry Level Data Analyst",
+          "correct": true
+        },
+        {
+          "job_id": 3694102891,
+          "title": "Data Analyst",
+          "correct": false
+        },
+        {
+          "job_id": 3693049706,
+          "title": "Data Analyst",
+          "correct": true
+        },
+        {
+          "job_id": 3693055046,
+          "title": "IT Data Analytics Analyst",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "c03",
+      "group": "constraint",
+      "query": "contract data engineer",
+      "pool": 21,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 0.8,
+      "precision_returned": 0.8,
+      "first_rank": 1,
+      "latency_ms": 58.6,
+      "n_returned": 5,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 0,
+      "top": [
+        {
+          "job_id": 3701300757,
+          "title": "Data Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3701309803,
+          "title": "Data Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3693049654,
+          "title": "Data Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3693046545,
+          "title": "Azure Data Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3701198908,
+          "title": "Database Engineer",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "c04",
+      "group": "constraint",
+      "query": "software engineer in New York",
+      "pool": 12,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 1.0,
+      "precision_returned": 1.0,
+      "first_rank": 1,
+      "latency_ms": 66.1,
+      "n_returned": 5,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 0,
+      "top": [
+        {
+          "job_id": 3701198791,
+          "title": "FPGA Software Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3699422165,
+          "title": "Software Engineer III, Full Stack, Google Cloud Application Modernization",
+          "correct": true
+        },
+        {
+          "job_id": 3693599929,
+          "title": "Software Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3701304516,
+          "title": "Software Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3694159226,
+          "title": "Lead Software Engineer",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "c05",
+      "group": "constraint",
+      "query": "entry level accountant",
+      "pool": 46,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 1.0,
+      "precision_returned": 1.0,
+      "first_rank": 1,
+      "latency_ms": 48.6,
+      "n_returned": 5,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 0,
+      "top": [
+        {
+          "job_id": 3693050122,
+          "title": "Entry Level Accounting Graduate",
+          "correct": true
+        },
+        {
+          "job_id": 3701330004,
+          "title": "Junior Accountant",
+          "correct": true
+        },
+        {
+          "job_id": 3701328415,
+          "title": "Junior Accountant",
+          "correct": true
+        },
+        {
+          "job_id": 3693054367,
+          "title": "Staff Accountant",
+          "correct": true
+        },
+        {
+          "job_id": 3694102637,
+          "title": "Property Accountant",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "group": "constraint",
+      "query": "part time sales associate",
+      "pool": 51,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 1.0,
+      "precision_returned": 1.0,
+      "first_rank": 1,
+      "latency_ms": 77.4,
+      "n_returned": 5,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 0,
+      "top": [
+        {
+          "job_id": 3693044422,
+          "title": "Sales Associate",
+          "correct": true
+        },
+        {
+          "job_id": 3697363227,
+          "title": "Part Time Sales Associate, Maidenform, Camarillo, California",
+          "correct": true
+        },
+        {
+          "job_id": 3699089249,
+          "title": "Part Time Sales Associate",
+          "correct": true
+        },
+        {
+          "job_id": 3699085305,
+          "title": "Part Time Sales Associate-Rio Grande Premium Outlets",
+          "correct": true
+        },
+        {
+          "job_id": 3701370745,
+          "title": "Sales Associate - Roosevelt Field, Part Time",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "c07",
+      "group": "constraint",
+      "query": "senior software engineer",
+      "pool": 36,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 0.5,
+      "precision": 0.6,
+      "precision_returned": 0.6,
+      "first_rank": 2,
+      "latency_ms": 48.6,
+      "n_returned": 5,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 0,
+      "top": [
+        {
+          "job_id": 3701303104,
+          "title": "Senior Java Software Engineer | Remote",
+          "correct": false
+        },
+        {
+          "job_id": 3701331108,
+          "title": "Senior Software Engineer - Cloud Data Center",
+          "correct": true
+        },
+        {
+          "job_id": 3693075267,
+          "title": "Senior Firmware Engineer /Senior Software Engineer",
+          "correct": false
+        },
+        {
+          "job_id": 3694103098,
+          "title": "Senior Software Engineer",
+          "correct": true
+        },
+        {
+          "job_id": 3693055372,
+          "title": "Sr. Software Engineer",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "c08",
+      "group": "constraint",
+      "query": "contract software engineer in Texas",
+      "pool": 14,
+      "max_precision": 1.0,
+      "hit": true,
+      "rr": 1.0,
+      "precision": 0.2,
+      "precision_returned": 0.5,
+      "first_rank": 1,
+      "latency_ms": 74.3,
+      "n_returned": 2,
+      "degraded": false,
+      "errors": [],
+      "constraints": null,
+      "n_matching": null,
+      "relaxations": [],
+      "llm_calls": 0,
+      "top": [
+        {
+          "job_id": 3693585655,
+          "title": "Sr. Full Stack .NET Developer, contract",
+          "correct": true
+        },
+        {
+          "job_id": 3693050076,
+          "title": "Senior WPF Engineer",
+          "correct": false
+        }
+      ]
+    }
+  ]
+}
