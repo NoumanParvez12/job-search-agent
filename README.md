@@ -1,26 +1,25 @@
 # Job-Search Agent
 
-A job search system that compares keyword, semantic and hybrid retrieval on a real jobs dataset, with a tool-calling agent on top. Built to explore how retrieval, ranking and LLM agents work together, with every change measured against a saved baseline.
+A job search system that compares keyword, semantic and hybrid retrieval on a real jobs dataset, with an LLM agent on top (constraint extraction, filtered retrieval, ranking with explanations). Built to explore how retrieval, ranking and LLM agents work together, with every change measured against a saved baseline.
 
-**Status: in progress.** Data ingestion, dense/BM25/hybrid retrieval, the evaluation set, a FastAPI search service and a first LangGraph agent (retrieve, then LLM rank) are done. Filters and a reformulation loop, agent evaluation, a re-ranker and Docker are planned.
+**Status: in progress.** Data ingestion, dense/BM25/hybrid retrieval, the evaluation set, a FastAPI search service and a LangGraph agent (constraint extraction, filtered retrieval, LLM ranking, per-search saved state) are done. A re-ranker, judge calibration and Docker are planned.
 
 ## Problem
-Keyword search misses relevant jobs when the wording differs. This project searches jobs by meaning and lets a user find roles through conversation.
+Keyword search misses relevant jobs when the wording differs, and neither keyword nor embedding search reliably honors constraints such as "contract" or "Texas". This project searches jobs by meaning, applies explicit constraints as filters, and returns ranked results with an explanation of what matched and what is missing.
 
-## Planned architecture
-1. **Data:** LinkedIn job postings (Kaggle), cleaned and stored in SQLite. See [data/README.md](data/README.md)
-2. **Embeddings:** Sentence Transformers for job descriptions
-3. **Retrieval:** three retrievers compared on the same queries: dense (cosine similarity in numpy, checked against Chroma), BM25 keyword search, and hybrid using reciprocal rank fusion
-4. **Ranking:** an LLM explains and ranks the top results, and an optional trained re-ranker (PyTorch) is tested against the hybrid baseline
-5. **Agent:** LangGraph agent with tools, a capped reformulation loop and saved thread state, structured outputs
-6. **API:** FastAPI backend
-7. **Deployment:** Docker
+## Architecture
+1. **Data (done):** LinkedIn job postings (Kaggle), cleaned and stored in SQLite. See [data/README.md](data/README.md)
+2. **Embeddings (done):** Sentence Transformers (bge-small) for job descriptions
+3. **Retrieval (done):** three retrievers compared on the same queries: dense (cosine similarity in numpy, checked against Chroma), BM25 keyword search, and hybrid using reciprocal rank fusion
+4. **Agent (done):** LangGraph graph: an LLM extracts constraints (work type, state, remote), code filters the index, hybrid search retrieves 30 candidates, and an LLM returns the top 5 with matched items and gaps. Filters are relaxed in a fixed order when too few jobs match. Per-search state is saved with a checkpointer
+5. **API (done):** FastAPI backend for search and for the agent
+6. **Planned:** an optional trained re-ranker (PyTorch) tested against the hybrid baseline, judge calibration on hand-labeled cases, and Docker
 
 ## Evaluation
 - 28 test queries across job families, each with a written rule for which jobs count as correct. How they were written: [eval/README.md](eval/README.md)
 - Hit rate, MRR and precision@10 for dense, BM25 and hybrid, with a saved baseline before any other change
-- Hit rate with and without the re-ranker
-- Agreement between an LLM judge and my own labels on about 10 cases
+- The agent is scored at k=5 with and without constraint filters, against hybrid at k=5
+- Planned: hit rate with and without the re-ranker, and agreement between an LLM judge and my own labels on about 10 cases
 - Failure cases and known weaknesses in [docs/findings.md](docs/findings.md)
 
 ## Results (queries v2, 28 queries, k=10)
@@ -31,7 +30,7 @@ Keyword search misses relevant jobs when the wording differs. This project searc
 | BM25 (rank_bm25) | 1.000 | 0.728 | 0.486 |
 | Hybrid (RRF k=60, pool 50) | 0.964 | 0.860 | 0.593 |
 
-Hybrid improves MRR by 0.14 over dense, but P@10 barely changes and constraint queries (remote, location, work type) are not solved. Precision is a lower bound on true relevance, because rules match on titles.
+Hybrid improves MRR by 0.14 over dense, but P@10 barely changes and constraint queries (remote, location, work type) are not solved by retrieval alone. Precision is a lower bound on true relevance, because rules match on titles.
 
 Per group (dense): title 1.000 / 0.833 / 0.850, descriptive 1.000 / 0.681 / 0.543, constraint 0.875 / 0.705 / 0.388 (hit@10 / MRR / P@10).
 
@@ -43,14 +42,25 @@ hit@10 is near its ceiling (27 of 28 queries hit), so retrievers are compared on
 | System | hit@5 | MRR | P@5 |
 |---|---|---|---|
 | Hybrid (RRF) | 0.964 | 0.860 | 0.629 |
-| Agent, no filters (Groq openai/gpt-oss-120b, prompt v2, 800-char excerpts, 30 candidates) | 1.000 | 0.899 | 0.707 |
+| Agent, no filters | 1.000 | 0.899 | 0.707 |
 | Agent + constraint filters | 1.000 | 0.899 | 0.743 |
 
-Filters changed 3 of 28 queries (c01, c03, c08); all others were identical. Rules match titles and overlap with the filter columns, so constraint gains partly measure agreement with the labels. The agent configuration was tuned while looking at three of these queries, so this is not a held-out result.
+Agent configuration for all reported results: Groq `openai/gpt-oss-120b`, temperature 0, prompt v2, 800-character excerpts, 30 candidates.
+
+Filters changed 3 of 28 queries (c01, c03, c08); the other 25 were identical, as expected when no constraint is extracted. For "contract software engineer in Texas" (c08), the unfiltered agent returned 2 jobs (P@5 0.2) and the filtered agent returned 5 (P@5 0.8).
+
+Read these numbers with care:
+- Rules match job titles and the agent chooses from a list that shows titles, so some agreement is built in.
+- Rules for c01, c03, c04, c06 and c08 use the same columns the filters use, so constraint gains partly measure agreement with the labels.
+- The agent was tuned (prompt v2, 800-character excerpts) while looking at three of these queries, so this is not a held-out result.
+- hit@5 is saturated, so MRR and P@5 carry the comparison. With 28 queries, small differences are noise.
 
 ## Agent
-`uv run python -m src.agent.run "remote python developer"` retrieves 30 candidates with hybrid search, then an LLM returns the top 5 with a fit score, matched items and gaps, based on the first 800 characters of each posting. Configuration used so far: Groq, openai/gpt-oss-120b, temperature 0, prompt v2, 800-character excerpts, 30 candidates. The fit score is an ordering label, not a calibrated probability.
-The agent has not been scored on the 28 test queries yet. Findings so far are from three queries checked by hand: [docs/findings.md](docs/findings.md).
+`uv run python -m src.agent.run "contract software engineer in Texas" --filters` runs the agent from the command line (omit `--filters` to skip constraint extraction).
+
+Pipeline: an LLM extracts constraints from the query (work type, US state, remote), plain code filters the index to matching jobs, hybrid search retrieves 30 candidates from them, and an LLM returns the top 5 with a fit score, matched items and gaps, based on the first 800 characters of each posting. If fewer than 5 jobs match the filters, the least trusted filter is dropped (order: work type, remote, state; at most 2 drops, and zero matches always relaxes), and every relaxation is recorded in the output.
+
+The fit score is an ordering label, not a calibrated probability. LLM calls are capped per run and cached on disk (`data/llm_cache/`, not committed). A failed LLM call degrades to retrieval order and is recorded in the output instead of crashing the run. Needs `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL` in a `.env` file (see `.env.example`).
 
 ## Run the API
 Requires `data/jobs.db` and the embeddings (see [data/README.md](data/README.md) and `src/ingestion/`, `src/retrieval/embed.py`).
@@ -77,10 +87,31 @@ Notes:
 - Retrievers load once at startup, followed by a warm-up search.
 - Warm hybrid latency on my machine: median 30-35 ms per request (embedding 15-19 ms, BM25 about 12 ms), with rare BM25 spikes above 200 ms. One machine, short queries.
 
-Tests: `uv run pytest` (the API tests load the real model and data, so they take about 25 seconds).
+Tests: `uv run pytest` (the API tests load the real model and data, so they take about 25 seconds; if the network is slow, set `HF_HUB_OFFLINE=1` once the model is cached).
+
+## Agent API
+Needs the LLM variables in `.env`. With the server running, use `/docs`:
+
+| Endpoint | Purpose |
+|---|---|
+| `POST /agent/search` with `{"query": "...", "use_filters": true}` | Runs the agent and returns the top 5 with explanations, the extracted constraints, any relaxations, and a `thread_id` |
+| `GET /agent/{thread_id}/job/{rank}` | Returns result number `rank` from that earlier search (stored explanation, matched items, gaps and the full posting) |
+
+How the saved state works: the graph is compiled with an in-memory checkpointer, and every search gets a new `thread_id`. The follow-up endpoint reads the saved state and does not run retrieval or the LLM again (a test with a counting retriever and a counting LLM checks this). One thread per search is deliberate: reusing a thread for a new search would carry over old candidates and follow-up fields.
+
+Limits: state is lost when the server restarts and is not shared between workers. Each uncached search spends LLM tokens, so don't expose this endpoint publicly without authentication and rate limiting.
+
+## Known limitations
+- Correctness rules match job titles, so precision is a lower bound on true relevance, and constraint rules overlap with the filter columns.
+- 28 queries is a small sample, and the agent configuration was tuned while looking at three of them. There is no held-out set yet.
+- Labels in the dataset are unreliable: work type and experience level sometimes contradict the posting text, location is often just "United States", and `remote_allowed` is mostly empty. Experience level is not used as a filter.
+- The LLM sees the first 800 characters of each posting, so requirements further down are invisible to it.
+- Free-tier LLM limits (per-minute and per-day tokens) shape how evaluation runs are done; results are cached on disk.
+
+More detail in [docs/findings.md](docs/findings.md).
 
 ## Tech
-Python, SQLite, Sentence Transformers, numpy, rank_bm25, LangGraph, FastAPI, Docker. PyTorch for the re-ranker if time allows.
+Python, SQLite, Sentence Transformers, numpy, rank_bm25, LangGraph, FastAPI, Groq (OpenAI-compatible API), pytest and ruff. Docker and PyTorch (for the re-ranker) are planned.
 
 ## Inspiration
 Agent structure and baseline habits follow [Observable Job Agent](https://github.com/jamwithai/observable-job-agent) (MIT). Hybrid retrieval with reciprocal rank fusion follows the idea in the JobMatchAI paper (arXiv 2603.14558). Code is written from scratch.
@@ -98,4 +129,5 @@ Agent structure and baseline habits follow [Observable Job Agent](https://github
 - 07/12/2026: Checked the agent's claims against full postings (tag `agent-prompt-v1`, 400-character excerpts). One remote claim was wrong (an on-site schedule read as remote), and all three false "not mentioned" claims in the pipeline query pointed at text after the excerpt. Details in docs/findings.md.
 - 07/12/2026: Prompt v2 (tag `agent-prompt-v2`): told the model each posting is truncated and to word gaps as "not shown in the excerpt". The three false claims became accurate statements on the same jobs. Three queries, one run each, not scored.
 - 07/12/2026: Excerpts raised from 400 to 800 characters (tag `agent-excerpt-800`). Spot check: 4 of 4 quoted passages from deeper in postings were present in the text. Candidate-pool check for "contract software engineer in Texas": retrieval is the limit (the model dropped no valid candidates), which motivates filters before retrieval.
-- 09/12/2026: Scored the agent on the 28 frozen queries at k=5 (hybrid baseline, agent without and with constraint filters). Filters changed 3 queries; one query had fallen back to retrieval order because of Groq's daily token limit and was rerun. Details in README and docs/findings.md.
+- 09/12/2026: Added constraint extraction (work type, state, remote), filtering before retrieval through a mask over the index, and bounded relaxation. Scored the agent on the 28 frozen queries at k=5 (hybrid baseline, agent without and with filters). Filters changed 3 queries; one query had fallen back to retrieval order because of Groq's daily token limit and was rerun. Tag `agent-eval-v1`.
+- 10/12/2026: Compiled the agent graph with an in-memory checkpointer. Added `POST /agent/search` (one new thread per search) and `GET /agent/{thread_id}/job/{rank}`, which returns a stored result without re-running retrieval or the LLM. 18 tests passing. Tag `agent-memory-v1`.

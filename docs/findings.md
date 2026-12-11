@@ -78,3 +78,18 @@ Extraction was correct on all four queries (CONTRACT+TX; remote; CONTRACT; none)
 "remote python developer": 4 of 5 results are fully remote or "Remote USA" by their text; the fifth is a hybrid schedule. The remote filter is a loose text match (any mention of "remote" in title or description).
 The pipeline query has no constraints; its result is identical to the unfiltered run.
 Cost: one extra LLM call per uncached query (1.5-3.5 s observed once each). A 429 on one run was retried by the client and succeeded.
+
+## Saved agent state (Day 11)
+The graph is compiled with an in-memory checkpointer, and every search runs on a fresh thread_id. A follow-up request for result n reads the saved ranked list and the posting text and runs nothing else; a test with a counting retriever and a counting LLM checks that the counts do not change.
+Design choice: one thread per search. Reusing a thread for a second search would carry over candidates, errors and follow-up fields from the first (a stale-state bug described in the Observable Job Agent Phase 2 notes). Refining a search on the same thread would need explicit resets, and is not built.
+Limits: checkpoints are lost on restart and are per process. A persistent checkpointer (SQLite) would fix the first but was not added.
+Cost: each uncached POST /agent/search makes up to 2 LLM calls (extraction and ranking); repeated queries are served from the disk cache.
+[Manual check: search for "contract software engineer in Texas", follow-up on rank 2 returned the stored explanation and posting with no LLM log line; rank 9 and an unknown thread id both returned 404; after a server restart the old thread id was unknown.]
+
+## Filters and agent evaluation (Day 10)
+Constraint extraction was correct on the four queries checked by hand (CONTRACT+TX; remote; CONTRACT; none). Matching jobs: 149, 2,293, 1,665 and 13,965 (no constraint).
+Agent vs hybrid at k=5 on the 28 frozen queries: hybrid MRR 0.860 / P@5 0.629; agent without filters 0.899 / 0.707; agent with filters 0.899 / 0.743. Filters changed 3 queries (c01 P@5 0.4 to 0.6, c03 0.8 to 1.0, c08 0.2 to 0.8, with c08 returning 5 jobs instead of 2). The other 25 were identical, which also shows that extraction does not disturb unconstrained queries. c02, c05 and c07 did not move, as expected: nothing extracts experience level.
+Candidate-pool check for c08: the unfiltered 30 candidates held 4 jobs labeled CONTRACT in Texas, 2 of them software roles, which are the 2 the agent returned. Retrieval recall, not the LLM, was the limit.
+Caveats: rules match titles and the agent sees titles; rules for c01, c03, c04, c06 and c08 use the same columns as the filters; the agent configuration was tuned while looking at three of these queries; hit@5 is saturated. A held-out query set and blind hand labeling are the fair next test.
+Operational: Groq returned 403 once (network) and a daily token limit stopped one query mid-evaluation (it fell back to retrieval order, was rerun after the window reset, and the final tables show 0 degraded queries). A real rank call uses about 5.6k tokens.
+Relaxation order (work type, then remote, then state) is a design choice and was not tuned.
