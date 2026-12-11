@@ -9,7 +9,8 @@ class ChromaRetriever:
     def __init__(self, data_dir="data", path="data/chroma"):
         emb = np.load(f"{data_dir}/embeddings.npy")
         ids = np.load(f"{data_dir}/embedding_ids.npy")
-        meta = json.load(open(f"{data_dir}/embedding_meta.json"))
+        with open(f"{data_dir}/embedding_meta.json", encoding="utf-8") as f:
+            meta = json.load(f)
         self.model = SentenceTransformer(meta["model"])
 
         client = chromadb.PersistentClient(path=path)

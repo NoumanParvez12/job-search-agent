@@ -17,7 +17,7 @@ def make_extract_node(llm):
             return {"constraints": c.model_dump(), "llm_calls": getattr(llm, "calls", 0)}
         except BudgetExceeded as e:
             err = f"extract budget: {e}"
-        except Exception as e:      # extraction failure must not stop the search: fall back to no filters
+        except Exception as e:  # noqa: BLE001  deliberate: extraction failure falls back to no filters
             err = f"extract_error: {type(e).__name__}: {e}"
         return {"constraints": Constraints().model_dump(), "errors": [err],
                 "llm_calls": getattr(llm, "calls", 0)}

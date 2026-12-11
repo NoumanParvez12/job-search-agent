@@ -1,12 +1,16 @@
 import logging
 import sqlite3
 import time
+import uuid
 from contextlib import asynccontextmanager
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Query
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
+from src.agent.graph import build_graph
+from src.agent.llm import LLMClient
+from src.agent.memory import Saver
 from src.retrieval.bm25 import BM25Retriever
 from src.retrieval.dense import DenseRetriever
 from src.retrieval.hybrid import HybridRetriever
@@ -16,6 +20,8 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(mess
 log = logging.getLogger("jobsearch")
 
 state: dict = {}
+
+SAVER = Saver()
 
 
 @asynccontextmanager
@@ -128,3 +134,52 @@ def job_detail(job_id: int):
         raise HTTPException(status_code=404, detail="job not found")
     keys = ["job_id", "title", "description", "location", "work_type", "experience_level", "listed_date"]
     return dict(zip(keys, row))
+
+
+class AgentRequest(BaseModel):
+    query: str = Field(..., min_length=1, max_length=300)
+    use_filters: bool = True
+
+def agent_config(thread_id: str) -> dict:
+    return {"configurable": {"thread_id": thread_id}}
+
+@app.post("/agent/search")
+def agent_search(req: AgentRequest):
+    try:
+        llm = LLMClient(max_calls=6)     # a fresh call budget for every request
+    except RuntimeError as e:
+        raise HTTPException(status_code=503, detail=f"LLM not configured: {e}") from e
+    graph = build_graph(state["hybrid"], llm, DB, checkpointer=SAVER)
+    thread_id = uuid.uuid4().hex
+    t0 = time.perf_counter()
+    res = graph.invoke(
+        {"query": req.query, "errors": [], "relaxations": [], "relax_counter": 0, "use_filters": req.use_filters},
+        agent_config(thread_id),
+    )
+    cands = {c["job_id"]: c for c in res.get("candidates", [])}
+    results = []
+    for i, r in enumerate(res.get("ranked", []), 1):
+        c = cands.get(r["job_id"], {})
+        results.append({"rank": i, "job_id": r["job_id"], "title": c.get("title"),
+                        "location": c.get("location"), "score": r["score"],
+                        "explanation": r["explanation"], "matched": r["matched"],
+                        "gaps": r["gaps"], "source": r.get("source")})
+    log.info("agent search q=%r filters=%s llm_calls=%s degraded=%s", req.query[:60],
+             req.use_filters, res.get("llm_calls"), res.get("degraded"))
+    return {"thread_id": thread_id, "query": req.query, "degraded": res.get("degraded", False),
+            "llm_calls": res.get("llm_calls", 0), "constraints": res.get("constraints"),
+            "n_matching": res.get("n_matching"), "relaxations": res.get("relaxations", []),
+            "errors": res.get("errors", []), "results": results, "total_ms": _ms(t0)}
+
+
+@app.get("/agent/{thread_id}/job/{rank}")
+def agent_followup(thread_id: str, rank: int):
+    graph = build_graph(state["hybrid"], None, DB, checkpointer=SAVER)   # this path never calls an LLM
+    config = agent_config(thread_id)
+    if not graph.get_state(config).values:
+        raise HTTPException(status_code=404, detail="unknown thread_id")
+    out = graph.invoke({"followup_rank": rank}, config)
+    result = out["followup_result"]
+    if "error" in result:
+        raise HTTPException(status_code=404, detail=result["error"])
+    return result

@@ -2,6 +2,7 @@ import hashlib
 import os
 import time
 from pathlib import Path
+
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -58,7 +59,7 @@ class LLMClient:
             text = self._call_api(system, user)
             path.write_text(text, encoding="utf-8")
             return text
-        except Exception as e:  # noqa: BLE001  deliberate: provider errors must not crash the run
+        except Exception as e:
             last = e
             if getattr(e, "status_code", None) in (400, 401, 403, 404):
                 raise                                    # retrying cannot fix these

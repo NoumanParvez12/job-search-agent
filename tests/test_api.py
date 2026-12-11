@@ -24,3 +24,8 @@ def test_validation():
         assert client.get("/search", params={"q": ""}).status_code == 422
         assert client.get("/search", params={"q": "x", "retriever": "nope"}).status_code == 422
         assert client.get("/search", params={"q": "x", "k": 500}).status_code == 422
+
+def test_agent_validation_and_unknown_thread():
+    with TestClient(app) as client:
+        assert client.post("/agent/search", json={"query": ""}).status_code == 422
+        assert client.get("/agent/does-not-exist/job/1").status_code == 404

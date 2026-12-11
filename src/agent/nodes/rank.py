@@ -1,5 +1,6 @@
-from pydantic import ValidationError
 import logging
+
+from pydantic import ValidationError
 
 log = logging.getLogger("agent")
 

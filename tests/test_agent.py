@@ -1,11 +1,12 @@
 import json
 import sqlite3
-import numpy as np
 
+import numpy as np
 import pytest
 
 from src.agent.graph import build_graph
 from src.agent.llm import BudgetExceeded, LLMClient
+
 
 class FakeRetriever:
   ids = np.arange(1, 9)

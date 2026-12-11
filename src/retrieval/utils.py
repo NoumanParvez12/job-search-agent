@@ -1,5 +1,6 @@
 import numpy as np
 
+
 def top_pairs(scores, ids,  k, mask=None):
   """Top-k (job_id, score) pairs, optionally restricted to mask == True."""
   if mask is not None:

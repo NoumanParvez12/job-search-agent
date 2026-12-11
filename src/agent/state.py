@@ -15,3 +15,5 @@ class AgentState(TypedDict, total=False):
   relax_count: int
   relaxations: Annotated[list[str], operator.add]
   use_filters: bool
+  followup_rank: int
+  followup_result: dict

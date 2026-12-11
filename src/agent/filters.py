@@ -1,5 +1,5 @@
 import sqlite3
-from typing import Literal, Optional
+from typing import Literal
 
 from pydantic import BaseModel, field_validator
 
@@ -20,9 +20,9 @@ RELAX_ORDER = ("work_type", "remote", "state_code")   # least trusted first; a d
 
 
 class Constraints(BaseModel):
-    work_type: Optional[Literal["CONTRACT", "FULL_TIME", "PART_TIME", "TEMPORARY", "INTERNSHIP"]] = None
-    state_code: Optional[str] = None
-    remote: Optional[bool] = None
+    work_type: Literal["CONTRACT", "FULL_TIME", "PART_TIME", "TEMPORARY", "INTERNSHIP"] | None = None
+    state_code: str | None = None
+    remote: bool | None = None
 
     @field_validator("work_type", mode="before")
     @classmethod

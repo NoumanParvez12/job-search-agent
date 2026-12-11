@@ -1,15 +1,18 @@
 import json
 import sqlite3
+
 import numpy as np
 from sentence_transformers import SentenceTransformer
 
 from src.retrieval.utils import top_pairs
 
+
 class DenseRetriever:
   def __init__(self, data_dir="data", db="data/jobs.db"):
     self.emb = np.load(f"{data_dir}/embeddings.npy")
     self.ids = np.load(f"{data_dir}/embedding_ids.npy")
-    meta = json.load(open(f"{data_dir}/embedding_meta.json"))
+    with open(f"{data_dir}/embedding_meta.json", encoding="utf-8") as f:
+      meta = json.load(f)
     self.model = SentenceTransformer(meta["model"])
     self.con = sqlite3.connect(db)
 

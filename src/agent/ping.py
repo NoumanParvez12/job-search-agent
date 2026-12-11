@@ -8,5 +8,5 @@ print("base_url:", llm.base_url)
 print("api key set:", bool(llm.api_key))
 try:
     print(llm._call_api('Reply with a JSON object like {"ok": true}', "ping"))
-except Exception:
+except Exception:  # noqa: BLE001  deliberate: the traceback is the output
     traceback.print_exc()

@@ -38,7 +38,7 @@ np.save(f"data/embeddings{suffix}.npy", emb)
 np.save(f"data/embedding_ids{suffix}.npy", ids)
 with open(f"data/embedding_meta{suffix}.json", "w") as f:
     json.dump({"model": MODEL_NAME, "max_seq_length": model.max_seq_length,
-               "n": int(len(ids)), "dim": int(emb.shape[1]),
+               "n": len(ids), "dim": int(emb.shape[1]),
                "text": "title + '. ' + description"}, f, indent=2)
 print("saved", emb.shape)
 

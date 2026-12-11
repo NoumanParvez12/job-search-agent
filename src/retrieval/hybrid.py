@@ -1,5 +1,7 @@
 import time
+
 import numpy as np
+
 
 def rrf(rankings, k: int = 60):
     """Reciprocal rank fusion. rankings: list of ranked job_id lists, best first."""
