@@ -1,0 +1,114 @@
+{
+ "c01-3694155249": {
+  "relevant": 0,
+  "reason": "Devops role, not a Python developer"
+ },
+ "c01-3701329190": {
+  "relevant": 1,
+  "reason": "Fully remote Python engineer position"
+ },
+ "c01-3699084912": {
+  "relevant": 0,
+  "reason": "Hybrid location, not remote"
+ },
+ "c01-3693067760": {
+  "relevant": 0,
+  "reason": "On-site Texas location, not remote"
+ },
+ "c01-3693051829": {
+  "relevant": 0,
+  "reason": "On-site New Jersey location, not remote"
+ },
+ "c01-3693057212": {
+  "relevant": 0,
+  "reason": "Local-only position, not remote"
+ },
+ "c01-3694148489": {
+  "relevant": 0,
+  "reason": "Hybrid onsite/remote, not fully remote"
+ },
+ "c01-3693586589": {
+  "relevant": 0,
+  "reason": "Frontend role, not a Python developer"
+ },
+ "c01-3701195768": {
+  "relevant": 0,
+  "reason": "BI role, not a Python developer and not remote"
+ },
+ "c08-3693045676": {
+  "relevant": 1,
+  "reason": "Matches contract and Texas location."
+ },
+ "c08-3693585655": {
+  "relevant": 1,
+  "reason": "Contract role in Texas with software development focus."
+ },
+ "c08-3693049413": {
+  "relevant": 0,
+  "reason": "Not a contract position and not Texas."
+ },
+ "c08-3701305968": {
+  "relevant": 1,
+  "reason": "Contract engineering role in Texas."
+ },
+ "c08-3701370623": {
+  "relevant": 0,
+  "reason": "Full-time, not contract."
+ },
+ "c08-3693069022": {
+  "relevant": 0,
+  "reason": "Location outside Texas and not contract."
+ },
+ "c08-3693586635": {
+  "relevant": 0,
+  "reason": "Location outside Texas."
+ },
+ "c08-3693586957": {
+  "relevant": 0,
+  "reason": "Location outside Texas."
+ },
+ "c08-3693057178": {
+  "relevant": 1,
+  "reason": "Contract software engineer in Texas."
+ },
+ "c08-3693050076": {
+  "relevant": 1,
+  "reason": "Contract engineering role in Texas."
+ },
+ "d01-3701306392": {
+  "relevant": 0,
+  "reason": "No mention of building pipelines or complex SQL"
+ },
+ "d01-3701315556": {
+  "relevant": 1,
+  "reason": "Specifies building data pipelines and writing complex SQL queries"
+ },
+ "d01-3701317315": {
+  "relevant": 0,
+  "reason": "Focuses on architecture, lacks pipeline or SQL details"
+ },
+ "d01-3693070192": {
+  "relevant": 1,
+  "reason": "Describes building and maintaining data pipelines between systems"
+ },
+ "d01-3691795980": {
+  "relevant": 1,
+  "reason": "Highlights designing data pipelines and strong SQL knowledge"
+ },
+ "d01-3693041960": {
+  "relevant": 0,
+  "reason": "Mentions large\u2011scale data systems but no explicit pipelines or complex SQL"
+ },
+ "d01-3701373490": {
+  "relevant": 0,
+  "reason": "Emphasizes SQL ETL work but no cloud\u2011to\u2011cloud pipelines"
+ },
+ "d01-3701155920": {
+  "relevant": 0,
+  "reason": "Architect role without pipeline or SQL specifics"
+ },
+ "d01-3694101479": {
+  "relevant": 1,
+  "reason": "Involves building data pipelines and using SQL Server SSIS"
+ }
+}
