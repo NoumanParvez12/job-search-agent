@@ -1,0 +1,13 @@
+.git
+.venv
+__pycache__
+*.pyc
+.env
+data/raw
+data/chroma
+data/llm_cache
+eval
+tests
+scripts
+notes
+docs
