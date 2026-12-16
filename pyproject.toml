@@ -18,6 +18,7 @@ dependencies = [
     "pyyaml>=6.0.4",
     "rank-bm25>=0.2.2",
     "sentence-transformers>=6.3.0",
+    "torch",
     "uvicorn[standard]>=0.55.0",
 ]
 
@@ -37,3 +38,13 @@ dev = [
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", marker = "sys_platform == 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
