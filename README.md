@@ -2,7 +2,7 @@
 
 A job search system that compares keyword, semantic and hybrid retrieval on a real jobs dataset, with an LLM agent on top (constraint extraction, filtered retrieval, ranking with explanations). Built to explore how retrieval, ranking and LLM agents work together, with every change measured against a saved baseline.
 
-**Status: in progress.** Data ingestion, dense/BM25/hybrid retrieval, the evaluation set, a FastAPI search service and a LangGraph agent (constraint extraction, filtered retrieval, LLM ranking, per-search saved state) are done. A re-ranker, judge calibration and Docker are planned.
+**Status: in progress.** Data ingestion, dense/BM25/hybrid retrieval, the evaluation set, a FastAPI search service, a LangGraph agent (constraint extraction, filtered retrieval, LLM ranking, per-search saved state), judge calibration, a Docker image and a small web UI are done. Deployment is next. A trained re-ranker was dropped (too little labeled data).
 
 ## Problem
 Keyword search misses relevant jobs when the wording differs, and neither keyword nor embedding search reliably honors constraints such as "contract" or "Texas". This project searches jobs by meaning, applies explicit constraints as filters, and returns ranked results with an explanation of what matched and what is missing.
@@ -13,13 +13,14 @@ Keyword search misses relevant jobs when the wording differs, and neither keywor
 3. **Retrieval (done):** three retrievers compared on the same queries: dense (cosine similarity in numpy, checked against Chroma), BM25 keyword search, and hybrid using reciprocal rank fusion
 4. **Agent (done):** LangGraph graph: an LLM extracts constraints (work type, state, remote), code filters the index, hybrid search retrieves 30 candidates, and an LLM returns the top 5 with matched items and gaps. Filters are relaxed in a fixed order when too few jobs match. Per-search state is saved with a checkpointer
 5. **API (done):** FastAPI backend for search and for the agent
-6. **Planned:** an optional trained re-ranker (PyTorch) tested against the hybrid baseline, judge calibration on hand-labeled cases, and Docker
+6. **Docker and UI (done):** one image runs the API and serves the web page at `/ui`
+7. **Next:** deployment. A trained re-ranker was considered and dropped
 
 ## Evaluation
 - 28 test queries across job families, each with a written rule for which jobs count as correct. How they were written: [eval/README.md](eval/README.md)
 - Hit rate, MRR and precision@10 for dense, BM25 and hybrid, with a saved baseline before any other change
 - The agent is scored at k=5 with and without constraint filters, against hybrid at k=5
-- Planned: hit rate with and without the re-ranker, and agreement between an LLM judge and my own labels on about 10 cases
+- Judge calibration: I labeled 28 query-job pairs by hand and compared an LLM judge and the title rules with my labels (see the build log and [docs/findings.md](docs/findings.md))
 - Failure cases and known weaknesses in [docs/findings.md](docs/findings.md)
 
 ## Results (queries v2, 28 queries, k=10)
@@ -69,7 +70,7 @@ Requires `data/jobs.db` and the embeddings (see [data/README.md](data/README.md)
 uv run uvicorn src.api.main:app --port 8000
 ```
 
-Open http://127.0.0.1:8000/docs for an interactive page, or call it directly:
+Open http://127.0.0.1:8000/docs for an interactive page, http://127.0.0.1:8000/ui for the web page, or call the API directly:
 
 ```powershell
 Invoke-RestMethod "http://127.0.0.1:8000/search?q=python%20developer&retriever=hybrid&k=5"
@@ -80,6 +81,7 @@ Invoke-RestMethod "http://127.0.0.1:8000/search?q=python%20developer&retriever=h
 | `GET /search?q=...&retriever=dense\|bm25\|hybrid&k=10` | Top-k jobs for a query (default retriever: hybrid, k up to 50) |
 | `GET /jobs/{job_id}` | Full posting |
 | `GET /health` | Status and job count |
+| `GET /ui` | Web page for search and the agent |
 
 Notes:
 - `score` is only comparable within one retriever, for ordering: cosine similarity (dense), raw BM25 score (bm25) or reciprocal rank fusion score (hybrid).
@@ -90,7 +92,7 @@ Notes:
 Tests: `uv run pytest` (the API tests load the real model and data, so they take about 25 seconds; if the network is slow, set `HF_HUB_OFFLINE=1` once the model is cached).
 
 ## Agent API
-Needs the LLM variables in `.env`. With the server running, use `/docs`:
+Needs the LLM variables in `.env`. With the server running, use `/docs` or the web page:
 
 | Endpoint | Purpose |
 |---|---|
@@ -101,17 +103,36 @@ How the saved state works: the graph is compiled with an in-memory checkpointer,
 
 Limits: state is lost when the server restarts and is not shared between workers. Each uncached search spends LLM tokens, so don't expose this endpoint publicly without authentication and rate limiting.
 
+## Web UI
+`static/index.html` is a single page with no framework, served by the API at `/ui`. It has a Search mode (retriever choice, result cards, a "Details" button that loads the full posting from `/jobs/{job_id}`) and an Agent mode (use-filters checkbox, extracted constraints, relaxations, matched items and gaps, and a "Full posting" button that also uses `/jobs/{job_id}`). Job text is inserted with `textContent`, never as HTML.
+
+## Run with Docker
+```powershell
+docker build -t job-search-agent .
+docker run --rm -p 8000:8000 --env-file .env job-search-agent
+```
+
+Then open http://127.0.0.1:8000/ui or http://127.0.0.1:8000/docs. The image holds the code, the web page, `data/jobs.db`, the embedding files and the downloaded embedding model, so the container does not need the network for retrieval. The agent still needs the LLM variables from `.env`.
+
+Measured on my machine (Windows, Docker Desktop):
+- The first image was 12.8 GB because `uv sync` installed the CUDA build of PyTorch (43 NVIDIA packages in the lockfile). Pointing `torch` at PyTorch's CPU index on Linux (`[tool.uv.sources]` in `pyproject.toml`) gave a 3.44 GB image. The dependency layer went from 710 s to 59 s, and the full build from 1162 s to 134 s.
+- `/health` from the container returned 13,965 jobs with all three retrievers.
+- `docker stats` showed 1022 MiB of memory after a few requests (not a measured peak), so hosts with 512 MB will not fit it.
+
+Don't push the image to a public registry until the dataset license is confirmed: it bundles `jobs.db`.
+
 ## Known limitations
 - Correctness rules match job titles, so precision is a lower bound on true relevance, and constraint rules overlap with the filter columns.
 - 28 queries is a small sample, and the agent configuration was tuned while looking at three of them. There is no held-out set yet.
 - Labels in the dataset are unreliable: work type and experience level sometimes contradict the posting text, location is often just "United States", and `remote_allowed` is mostly empty. Experience level is not used as a filter.
 - The LLM sees the first 800 characters of each posting, so requirements further down are invisible to it.
 - Free-tier LLM limits (per-minute and per-day tokens) shape how evaluation runs are done; results are cached on disk.
+- The dataset license is not yet confirmed, and the agent endpoint has no authentication, so there is no public deployment yet.
 
 More detail in [docs/findings.md](docs/findings.md).
 
 ## Tech
-Python, SQLite, Sentence Transformers, numpy, rank_bm25, LangGraph, FastAPI, Groq (OpenAI-compatible API), pytest and ruff. Docker and PyTorch (for the re-ranker) are planned.
+Python, SQLite, Sentence Transformers (PyTorch), numpy, rank_bm25, LangGraph, FastAPI, Groq (OpenAI-compatible API), Docker, pytest and ruff.
 
 ## Inspiration
 Agent structure and baseline habits follow [Observable Job Agent](https://github.com/jamwithai/observable-job-agent) (MIT). Hybrid retrieval with reciprocal rank fusion follows the idea in the JobMatchAI paper (arXiv 2603.14558). Code is written from scratch.
@@ -132,3 +153,5 @@ Agent structure and baseline habits follow [Observable Job Agent](https://github
 - 09/12/2026: Added constraint extraction (work type, state, remote), filtering before retrieval through a mask over the index, and bounded relaxation. Scored the agent on the 28 frozen queries at k=5 (hybrid baseline, agent without and with filters). Filters changed 3 queries; one query had fallen back to retrieval order because of Groq's daily token limit and was rerun. Tag `agent-eval-v1`.
 - 10/12/2026: Compiled the agent graph with an in-memory checkpointer. Added `POST /agent/search` (one new thread per search) and `GET /agent/{thread_id}/job/{rank}`, which returns a stored result without re-running retrieval or the LLM. 18 tests passing. Tag `agent-memory-v1`.
 - 14/12/2026: Judge calibration: labeled 28 query-job pairs by hand from 3 queries, then compared an LLM judge and the title rules with my labels. Both agreed on 17 of 28 (kappa 0.31 and 0.27); the judge never called a rejected pair relevant but missed 11 of my 21 relevant pairs. Details and caveats in docs/findings.md. Tag `judge-calibration-v1`.
+- 16/12/2026: Added a Dockerfile and `.dockerignore` (tag `docker-v1`). The first image was 12.8 GB because `uv sync` pulled the CUDA build of PyTorch. Pinned `torch` to the CPU index on Linux: 3.44 GB, and the build went from 1162 s to 134 s. The container answered `/health` with 13,965 jobs and used 1022 MiB of memory after a few requests. 19 tests pass on Windows (tag `docker-v2`).
+- 17/12/2026: Added a single-page web UI served at `/ui` (Search and Agent modes) and copied it into the image (tag `ui-v1`).

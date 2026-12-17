@@ -286,6 +286,18 @@ function openDialog(title, text) {
   if (!$("dlg").open) $("dlg").showModal();
 }
 
+async function showFull(title, jobId) {
+  openDialog(title, "Loading...");
+  try {
+    const r = await fetch("/jobs/" + encodeURIComponent(jobId));
+    if (!r.ok) return openDialog(title, await readError(r));
+    const d = await r.json();
+    openDialog(title, d.description);
+  } catch (error) {
+    openDialog(title, "Could not reach the API.");
+  }
+}
+
 function pills(values) {
   const box = el("div", undefined, "pills");
   for (const v of values) if (v) box.append(el("span", v, "pill"));
@@ -335,7 +347,7 @@ async function runSearch(q) {
       [pretty(job.work_type), job.experience_level]);
     const text = el("p", job.snippet, "text clamp");
     tile.append(text);
-    footer(card, String(job.score), "score", "Details", () => openDialog(job.title, job.snippet));
+    footer(card, String(job.score), "score", "Details", () => showFull(job.title, job.job_id));
     grid.append(card);
   });
   $("out").replaceChildren(grid);
@@ -370,13 +382,7 @@ async function runAgent(q) {
     tile.append(el("p", item.explanation, "text"));
     if (item.matched && item.matched.length > 0) tile.append(el("p", "Matched: " + item.matched.join("; "), "text"));
     if (item.gaps && item.gaps.length > 0) tile.append(el("p", "Gaps: " + item.gaps.join("; "), "text gap"));
-    footer(card, String(item.score), "fit score", "Full posting", async () => {
-      openDialog(item.title, "Loading...");
-      const r = await fetch("/agent/" + data.thread_id + "/job/" + item.rank);
-      if (!r.ok) return openDialog(item.title, await readError(r));
-      const d = await r.json();
-      openDialog(item.title, d.description);
-    });
+    footer(card, String(item.score), "fit score", "Full posting", () => showFull(item.title, item.job_id));
     grid.append(card);
   });
   $("out").replaceChildren(grid);
