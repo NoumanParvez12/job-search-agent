@@ -18,6 +18,7 @@ RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTr
 # 3. Code and data
 COPY src ./src
 COPY data/jobs.db data/embeddings.npy data/embedding_ids.npy data/embedding_meta.json ./data/
+COPY static ./static
 
 ENV HF_HUB_OFFLINE=1
 EXPOSE 8000

@@ -6,6 +6,7 @@ from contextlib import asynccontextmanager
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from src.agent.graph import build_graph
@@ -183,3 +184,7 @@ def agent_followup(thread_id: str, rank: int):
     if "error" in result:
         raise HTTPException(status_code=404, detail=result["error"])
     return result
+
+@app.get("/ui", include_in_schema=False)
+def ui():
+    return FileResponse("static/index.html")
