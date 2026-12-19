@@ -2,12 +2,16 @@
 
 A job search system that compares keyword, semantic and hybrid retrieval on a real jobs dataset, with an LLM agent on top (constraint extraction, filtered retrieval, ranking with explanations). Built to explore how retrieval, ranking and LLM agents work together, with every change measured against a saved baseline.
 
-**Status: in progress.** Data ingestion, dense/BM25/hybrid retrieval, the evaluation set, a FastAPI search service, a LangGraph agent (constraint extraction, filtered retrieval, LLM ranking, per-search saved state), judge calibration, a Docker image and a small web UI are done. Deployment is next.
+**Status: in progress.** Data ingestion, dense/BM25/hybrid retrieval, the evaluation set, a FastAPI search service, a LangGraph agent (constraint extraction, filtered retrieval, LLM ranking, per-search saved state), judge calibration, a Docker image and a small web UI are done. Deployment is next. A trained re-ranker was dropped (too little labeled data).
 
 ## Problem
 Keyword search misses relevant jobs when the wording differs, and neither keyword nor embedding search reliably honors constraints such as "contract" or "Texas". This project searches jobs by meaning, applies explicit constraints as filters, and returns ranked results with an explanation of what matched and what is missing.
 
 ## Architecture
+[![Architecture diagram of noumanparvez12/job-search-agent](https://gitdiagram.com/noumanparvez12/job-search-agent/diagram.png)](https://gitdiagram.com/noumanparvez12/job-search-agent?utm_source=readme&utm_medium=picture)
+
+The diagram above is generated from the repository by a third-party tool, so the list below is the reference.
+
 1. **Data (done):** LinkedIn job postings (Kaggle), cleaned and stored in SQLite. See [data/README.md](data/README.md)
 2. **Embeddings (done):** Sentence Transformers (bge-small) for job descriptions
 3. **Retrieval (done):** three retrievers compared on the same queries: dense (cosine similarity in numpy, checked against Chroma), BM25 keyword search, and hybrid using reciprocal rank fusion
