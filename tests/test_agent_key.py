@@ -72,6 +72,17 @@ def test_header_is_ignored_when_no_owner_key_is_configured(monkeypatch):
     assert response.status_code == 429
 
 
+def test_no_limit_when_the_cap_is_not_set():
+    # the autouse fixture removed AGENT_DAILY_CAP, so a visitor gets past the cap and stops at the missing LLM
+    assert client.post("/agent/search", json=BODY).status_code == 503
+    assert client.get("/agent/quota").json()["limit"] is None
+
+
+def test_a_cap_that_is_not_a_number_falls_back_to_20(monkeypatch):
+    monkeypatch.setenv("AGENT_DAILY_CAP", "twelve")
+    assert client.get("/agent/quota").json()["limit"] == 20
+
+
 def test_quota_endpoint_shape(monkeypatch):
     monkeypatch.setenv("AGENT_DAILY_CAP", "5")
     data = client.get("/agent/quota").json()
